@@ -35,9 +35,12 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: PostgreSQL server binaries
+        # The runner image already ships PostgreSQL; install it only if it is missing.
         run: |
-          sudo apt-get -qq update
-          sudo apt-get -y -qq install postgresql
+          if ! ls /usr/lib/postgresql/*/bin/initdb; then
+            sudo apt-get -qq update || true
+            sudo apt-get -y -qq install postgresql
+          fi
           sudo systemctl stop postgresql || true
       - name: Python packages
         run: |

@@ -45,7 +45,10 @@ BOOKS = {
             "ds_core", "ds_stats", "ds_ops", "ds_features", "ds_models", "ds_forecast",
             "ds_anomaly", "ds_text", "ds_causal", "ds_experiment", "ds_addon", "ds_capstone",
         ],
-        large_from=22,  # Chapter 22 reads the seed-2026 large dataset
+        large_for=22,  # Chapter 22 reads the seed-2026 large dataset
+        # Chapter 22 only writes Parquet files under scale_out/ that no later chapter reads,
+        # so the replay for Chapters 23-24 skips it (and the large dataset it needs).
+        replay_skip={22},
     ),
 }
 
@@ -253,6 +256,27 @@ def provision_role(prefix, schemas):
     os.environ.update(PGUSER=role, PGPASSWORD=password)
 
 
+def prefetch_jdbc(work: Path, attempts=4):
+    """Start Spark once, so its PostgreSQL JDBC driver is fetched from Maven Central now.
+
+    sct_lab asks Spark for org.postgresql:postgresql:42.7.4; Spark caches it, so later
+    sessions start without the network. Retries absorb a busy or briefly unreachable
+    Maven Central.
+    """
+    code = "from sct_lab import spark_session; spark_session().stop()"
+    env = {**os.environ, "PYTHONPATH": str(KIT / "lab")}
+    for i in range(attempts):
+        r = subprocess.run([sys.executable, "-c", code], cwd=work, env=env,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        if i < attempts - 1:
+            _say(f"  Spark could not fetch the JDBC driver yet; retrying in {15 * (i + 1)} s")
+            time.sleep(15 * (i + 1))
+    raise RuntimeError("Spark could not start or fetch the PostgreSQL JDBC driver:\n"
+                       + r.stderr[-3000:])
+
+
 # ---------------------------------------------------------------------- replay
 def notebooks(book):
     folder = REPO / book
@@ -265,13 +289,16 @@ def chapter_number(path):
 
 def replay(book, upto, work: Path):
     """Run the code of chapters before ``upto`` of ``book`` in a separate Python process."""
-    todo = [nb for nb in notebooks(book) if chapter_number(nb) < upto]
+    skip = BOOKS[book].get("replay_skip", set())
+    todo = [nb for nb in notebooks(book) if chapter_number(nb) < upto and chapter_number(nb) not in skip]
     if not todo:
         return
     log = work / f".replay-{book}.log"
     t0 = time.time()
-    _say(f"Replaying {book} chapters {chapter_number(todo[0])}-{chapter_number(todo[-1])} "
-         f"to rebuild the starting state ...")
+    nums = [chapter_number(nb) for nb in todo]
+    skipped = sorted(skip & set(range(nums[0], nums[-1])))
+    note = f" (Chapter {skipped[0]} is not needed)" if skipped else ""
+    _say(f"Replaying {book} chapters {nums[0]}-{nums[-1]}{note} to rebuild the starting state ...")
     env = {**os.environ, "MPLBACKEND": "Agg", "PYTHONPATH": f"{KIT / 'lab'}:{KIT}"}
     with log.open("w") as f:
         r = subprocess.run([sys.executable, "-m", "dflab.replay", *map(str, todo)],
@@ -294,10 +321,16 @@ def _install_display():
 
     register(ip)
     plain = ip.display_formatter.formatters["text/plain"]
-    plain.for_type(object, lambda obj, p, cycle: p.text(
-        obj.to_string() if hasattr(obj, "to_string") else str(obj)))
+    def as_printed(obj, p, cycle):  # what print() shows, as in the book's lab harness
+        p.text(obj.to_string() if hasattr(obj, "to_string") else str(obj))
+
+    for t in (object, dict, list, tuple, set, frozenset, str, bytes):
+        plain.for_type(t, as_printed)
     ip.display_formatter.formatters["text/html"].enabled = False
     ip.user_ns["display"] = print
+    import pandas as pd
+
+    pd.set_option("display.expand_frame_repr", False)  # print wide tables on one line, as the book does
     try:
         ip.run_line_magic("matplotlib", "inline")
     except Exception:
@@ -322,11 +355,14 @@ def setup_lab(book, chapter):
     _say(f"Working folder: {work}")
     port = start_postgres(work)
     _say(f"PostgreSQL {_server_version()} running on 127.0.0.1:{port}, database '{PG_DB}'")
-    large = "large_from" in cfg and chapter >= cfg["large_from"]
-    build_dataset(work, large=large)
+    build_dataset(work, large=cfg.get("large_for") == chapter)
     _say("Loaded the SCT dataset 1.1.0 (seed 2026, small) into schema raw")
-    if "large_from" in cfg:
-        pass
+    conf = work / ".spark-conf"  # quiet Spark: no console progress bars in the notebook
+    conf.mkdir()
+    (conf / "spark-defaults.conf").write_text("spark.ui.showConsoleProgress false\n")
+    os.environ["SPARK_CONF_DIR"] = str(conf)
+    prefetch_jdbc(work)
+    _say("Spark is ready, with the PostgreSQL JDBC driver 42.7.4")
     for need in cfg["needs"]:
         replay(need, 10**6, work)
     if cfg.get("role_prefix"):

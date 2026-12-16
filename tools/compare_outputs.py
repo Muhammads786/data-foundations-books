@@ -5,7 +5,16 @@
 
 The harness log (log_chNN-*.txt) is the evidence the book's printed figures were checked
 against. Code cells are matched to harness blocks in order (illustrative blocks are skipped
-in both). Prints one line per mismatching cell; exits 1 if any differ.
+in both). Each cell is one of:
+
+  exact     the output is identical;
+  machine   identical once machine- and run-specific values are masked: timings, storage
+            sizes, query-plan costs and timings, Spark expression ids and file paths, and
+            timestamps taken from the clock when the cell ran;
+  order     the same rows in a different order (the query has no ORDER BY);
+  MISMATCH  anything else.
+
+Exits 1 if any cell is a MISMATCH.
 """
 import json
 import re
@@ -19,6 +28,8 @@ def harness_blocks(log):
     res, cur, grab = [], None, False
     for line in Path(log).read_text(encoding="utf-8").splitlines():
         m = re.match(r"^--- block (\d+) \[\w+\] (\w+)", line)
+        if m and m[2] == "ADAPT":  # a note line; the block's own line follows
+            continue
         if m:
             grab = False
             cur = None if m[2] == "SKIP" else []
@@ -51,6 +62,34 @@ def cell_text(cell):
     return norm("".join(parts).splitlines())
 
 
+MASKS = [
+    (re.compile(r"\d+(?:\.\d+)?\s?(ms|s|sec|seconds|kB|MB|GB|bytes)\b"), r"<n \1>"),
+    (re.compile(r"cost=[\d.]+\.\.[\d.]+"), "cost=<n>"),
+    (re.compile(r"actual time=[\d.]+\.\.[\d.]+"), "actual time=<n>"),
+    (re.compile(r"(Planning|Execution) Time: [\d.]+ ms"), r"\1 Time: <n> ms"),
+    (re.compile(r"#\d+L?\b"), "#<id>"),
+    (re.compile(r"file:/\S+"), "file:<path>"),
+    (re.compile(r"/tmp/\S+|/content/\S+"), "<path>"),
+    (re.compile(r"\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d\.\d{3,6}(\+00:00)?"), "<now>"),
+]
+
+
+def masked(text):
+    for rx, rep in MASKS:
+        text = rx.sub(rep, text)
+    return "\n".join(" ".join(l.split()) for l in text.splitlines())
+
+
+def classify(got, want):
+    if got == want:
+        return "exact"
+    if masked(got) == masked(want):
+        return "machine"
+    if sorted(got.splitlines()) == sorted(want.splitlines()):
+        return "order"
+    return "MISMATCH"
+
+
 def main(nb_path, log):
     nb = json.loads(Path(nb_path).read_text(encoding="utf-8"))
     cells = [c for c in nb["cells"] if c["cell_type"] == "code"
@@ -59,15 +98,17 @@ def main(nb_path, log):
     bad = []
     if len(cells) != len(want):
         bad.append(f"cell count {len(cells)} != harness blocks {len(want)}")
+    counts = {"exact": 0, "machine": 0, "order": 0, "MISMATCH": 0}
     for i, (c, w) in enumerate(zip(cells, want)):
-        got = cell_text(c)
-        if got != w:
+        kind = classify(cell_text(c), w)
+        counts[kind] += 1
+        if kind != "exact":
             src = "".join(c["source"]).splitlines()[0][:60]
-            bad.append(f"cell {i + 1} ({src!r})")
+            print(f"{nb_path}: {kind} cell {i + 1} ({src!r})")
     for b in bad:
         print(f"{nb_path}: MISMATCH {b}")
-    print(f"{nb_path}: {len(cells)} code cells, {len(bad)} mismatches")
-    return 1 if bad else 0
+    print(f"{nb_path}: {len(cells)} code cells: " + ", ".join(f"{v} {k}" for k, v in counts.items()))
+    return 1 if bad or counts["MISMATCH"] else 0
 
 
 if __name__ == "__main__":

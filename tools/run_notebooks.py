@@ -5,13 +5,41 @@
 
 Each notebook runs in its own new kernel from its own folder (as in Colab and nbmake).
 Exits non-zero if any cell raises an error.
+
+Before saving, stderr chunks that are only the Java/Spark start-up log (JVM options, Ivy
+fetching the JDBC driver, Spark's log4j banner, Hadoop native-library warning) are removed:
+they depend on the machine and are not part of the book's output. Other stderr is kept.
 """
+import re
 import sys
 import time
 from pathlib import Path
 
 import nbformat
 from nbclient import NotebookClient
+
+
+JVM_NOISE = re.compile(
+    r"^(Picked up (JAVA_TOOL_OPTIONS|_JAVA_OPTIONS)|WARNING: Using incubator modules|"
+    r":: |Ivy Default Cache|The jars for the packages|org\.postgresql#|\tconfs:|\tfound |"
+    r"\t:: |\t[-|]|\t\||\torg\.|downloading https://repo|\t\[SUCCESSFUL|"
+    r"\d\d/\d\d/\d\d \d\d:\d\d:\d\d WARN (NativeCodeLoader|Utils)|"
+    r"Using Spark's default log4j|Setting default log level|To adjust logging level|"
+    r"\t\d+ artifacts copied|\[Stage \d+:|\s*$)")
+
+
+def strip_jvm_noise(nb):
+    for cell in nb.cells:
+        if cell.cell_type != "code":
+            continue
+        keep = []
+        for o in cell.get("outputs", []):
+            if o.output_type == "stream" and o.name == "stderr":
+                text = o.text.replace("\r", "\n")
+                if all(JVM_NOISE.match(line) for line in text.split("\n")):
+                    continue
+            keep.append(o)
+        cell.outputs = keep
 
 
 def main(paths):
@@ -27,6 +55,7 @@ def main(paths):
         except Exception as exc:  # keep the partial outputs for diagnosis
             status = f"ERROR {type(exc).__name__}"
             failed.append(str(p))
+        strip_jvm_noise(nb)
         nbformat.write(nb, p)
         print(f"{p}: {status} ({time.time() - t0:.0f} s)", flush=True)
     return 1 if failed else 0
