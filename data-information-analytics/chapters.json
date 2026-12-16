@@ -1,0 +1,157 @@
+[
+ {
+  "notebook": "ch01.ipynb",
+  "title": "Why Foundations Matter",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch02.ipynb",
+  "title": "Data, Information, and Knowledge",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch03.ipynb",
+  "title": "Forms and Types of Data",
+  "code_cells": 16
+ },
+ {
+  "notebook": "ch04.ipynb",
+  "title": "Entities, Records, and Keys",
+  "code_cells": 13
+ },
+ {
+  "notebook": "ch05.ipynb",
+  "title": "Metadata: Data About Data",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch06.ipynb",
+  "title": "Time in Data",
+  "code_cells": 13
+ },
+ {
+  "notebook": "ch07.ipynb",
+  "title": "Where Data Comes From",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch08.ipynb",
+  "title": "Capture and Ingestion",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch09.ipynb",
+  "title": "Storage",
+  "code_cells": 11
+ },
+ {
+  "notebook": "ch10.ipynb",
+  "title": "Processing and Transformation",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch11.ipynb",
+  "title": "Serving and Consumption",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch12.ipynb",
+  "title": "Retention, Archival, and Deletion",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch13.ipynb",
+  "title": "The Relational Model and Normalisation",
+  "code_cells": 13
+ },
+ {
+  "notebook": "ch14.ipynb",
+  "title": "SQL Thinking: Working in Sets",
+  "code_cells": 19
+ },
+ {
+  "notebook": "ch15.ipynb",
+  "title": "Advanced Querying: CTEs and Window Functions",
+  "code_cells": 14
+ },
+ {
+  "notebook": "ch16.ipynb",
+  "title": "Dimensional Modelling",
+  "code_cells": 12
+ },
+ {
+  "notebook": "ch17.ipynb",
+  "title": "History and Change",
+  "code_cells": 11
+ },
+ {
+  "notebook": "ch18.ipynb",
+  "title": "Data Quality Dimensions",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch19.ipynb",
+  "title": "Profiling",
+  "code_cells": 14
+ },
+ {
+  "notebook": "ch20.ipynb",
+  "title": "Common Data Problems and Fixes",
+  "code_cells": 15
+ },
+ {
+  "notebook": "ch21.ipynb",
+  "title": "Data Quality Rules and Monitoring",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch22.ipynb",
+  "title": "Governance Basics",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch23.ipynb",
+  "title": "The Analytics Spectrum",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch24.ipynb",
+  "title": "Metrics and KPIs",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch25.ipynb",
+  "title": "Descriptive Statistics for Data People",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch26.ipynb",
+  "title": "Aggregation Traps",
+  "code_cells": 11
+ },
+ {
+  "notebook": "ch27.ipynb",
+  "title": "Core Analysis Patterns",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch28.ipynb",
+  "title": "Visualisation and Storytelling",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch29.ipynb",
+  "title": "The Analytics Workflow",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch30.ipynb",
+  "title": "Capstone Project",
+  "code_cells": 14
+ },
+ {
+  "notebook": "ch31.ipynb",
+  "title": "Choosing Your Path",
+  "code_cells": 7
+ }
+]
