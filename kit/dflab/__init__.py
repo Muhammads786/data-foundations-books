@@ -368,9 +368,11 @@ def provision_role(prefix, schemas):
 JDBC = dict(
     version="42.7.4",
     sha256="188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e",
-    urls=[
-        "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
-        "https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
+    urls=[  # Maven Central, then Google's official mirror of it
+        "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/"
+        "postgresql-42.7.4.jar",
+        "https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/"
+        "postgresql/42.7.4/postgresql-42.7.4.jar",
     ],
 )
 
@@ -406,9 +408,7 @@ def local_jdbc_repo(work: Path):
             pass
         time.sleep(5 * (attempt + 1))
     if not ok:
-        raise RuntimeError(
-            "Could not download the PostgreSQL JDBC driver 42.7.4 from Maven Central"
-        )
+        raise RuntimeError("Could not download the PostgreSQL JDBC driver 42.7.4")
     repo = work / ".m2repo"
     d = repo / "org" / "postgresql" / "postgresql" / JDBC["version"]
     d.mkdir(parents=True)

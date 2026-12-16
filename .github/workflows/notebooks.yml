@@ -14,6 +14,22 @@ jobs:
       - uses: actions/checkout@v4
       - id: ls
         run: echo "notebooks=$(ls */ch*.ipynb | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+      # Fetch the PostgreSQL JDBC driver once (checksum-checked) and hand it to every job,
+      # so dozens of parallel jobs do not each ask Maven Central for it.
+      - name: Fetch the PostgreSQL JDBC driver
+        run: |
+          mkdir -p jdbc
+          for url in \
+            https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar \
+            https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar
+          do
+            curl -fsSL --retry 5 -o jdbc/postgresql-42.7.4.jar "$url" && break
+          done
+          echo "188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e  jdbc/postgresql-42.7.4.jar" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jdbc
+          path: jdbc/
 
   run:
     # One job per notebook, as in Colab: each builds its own lab database from scratch.
@@ -42,11 +58,10 @@ jobs:
             sudo apt-get -y -qq install postgresql
           fi
           sudo systemctl stop postgresql || true
-      - name: Cache the PostgreSQL JDBC driver
-        uses: actions/cache@v4
+      - uses: actions/download-artifact@v4
         with:
+          name: jdbc
           path: ~/.cache/dflab
-          key: dflab-jdbc-42.7.4
       - name: Python packages
         run: |
           python -m pip install -r requirements.txt
