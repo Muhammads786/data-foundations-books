@@ -23,7 +23,6 @@ COLAB = "https://colab.research.google.com/github/Muhammads786/data-foundations-
 BADGE = "https://colab.research.google.com/assets/colab-badge.svg"
 YEAR = 2026
 AUTHOR = "Muhammad Salah-ud-Din"
-TEXT_LICENCE = "CC BY-NC-ND 4.0"
 
 BOOK_TITLES = {
     "data-information-analytics": "Data Foundations, Volume 1: Data & Information Analytics",
@@ -105,7 +104,7 @@ The code lab for this chapter. Run the cells in order, top to bottom: later cell
 
 The first code cell is not in the book: it builds the lab (PostgreSQL, PySpark and the seed-2026 dataset) and replays the earlier chapters, so the database is in the state this chapter starts from. In Colab it takes a few minutes. Every other cell holds exactly the code printed in the book, and the outputs saved here are the ones the book reports. Timings vary by machine.
 
-Text © {YEAR} {AUTHOR}, {TEXT_LICENCE}; code MIT License. {CREDIT}"""),
+Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
         md("### Lab setup"),
         code(setup_cell(book, number), ["dflab-setup"]),
     ]

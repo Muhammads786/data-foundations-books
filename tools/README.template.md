@@ -4,7 +4,7 @@
 
 Runnable notebooks for the **Data Foundations** book series by Muhammad Salah-ud-Din, published by Alghani Innotech. The series builds the foundation people need for a data career: what data really is, how it moves through its lifecycle, and how to tell whether a number can be trusted. Every book uses the same fictional company, *Southern Bless Traders* (SBT), and the same lab: a PostgreSQL database and PySpark, filled from a seeded generator so your numbers match the book.
 
-Each chapter of each book has one notebook. Open it in Google Colab with the badge, or run it locally.
+Each chapter of each book has one notebook. More volumes of the series join this repository as they are published. Open it in Google Colab with the badge, or run it locally.
 
 **Run the cells of a notebook in order, top to bottom.** Later cells use variables and random numbers from earlier ones. Every output printed in the books came from running this code; timings vary by machine.
 
@@ -45,7 +45,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (notebooks' code cells, `kit/`, `tools/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din.
-- **Book text** (the headings and text in the notebooks' Markdown cells): © 2026 Muhammad Salah-ud-Din, [CC BY-NC-ND 4.0](LICENSE-TEXT-CC-BY-NC-ND-4.0.txt).
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.
