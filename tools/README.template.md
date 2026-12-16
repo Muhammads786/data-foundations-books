@@ -1,0 +1,51 @@
+# Data Foundations: code labs
+
+[![notebooks](https://github.com/Muhammads786/data-foundations-books/actions/workflows/notebooks.yml/badge.svg)](https://github.com/Muhammads786/data-foundations-books/actions/workflows/notebooks.yml)
+
+Runnable notebooks for the **Data Foundations** book series by Muhammad Salah-ud-Din, published by Alghani Innotech. The series builds the foundation people need for a data career: what data really is, how it moves through its lifecycle, and how to tell whether a number can be trusted. Every book uses the same fictional company, *Southern Bless Traders* (SBT), and the same lab: a PostgreSQL database and PySpark, filled from a seeded generator so your numbers match the book.
+
+Each chapter of each book has one notebook. Open it in Google Colab with the badge, or run it locally.
+
+**Run the cells of a notebook in order, top to bottom.** Later cells use variables and random numbers from earlier ones. Every output printed in the books came from running this code; timings vary by machine.
+
+## Books
+
+{{BOOKS}}
+## How the notebooks work
+
+- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volume 4 notebooks first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
+- **Every other code cell is exactly the code printed in the book**, under the heading it is printed under. SQL cells start with `%%sql`, which runs them in PostgreSQL and prints the first 15 rows, as the book does.
+- **Saved outputs match the book.** The notebooks are saved executed, and every output was compared with the book's verified lab run. Lines that report a timing vary by machine.
+- **Network use.** This is the one difference from a fully offline notebook: the setup cell needs the internet to install packages (pip, and apt in Colab), to fetch this repository in Colab, and Spark downloads the PostgreSQL JDBC driver (42.7.4) from Maven Central. All data is generated inside the notebook; nothing else is downloaded.
+- `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
+
+## Running in Google Colab
+
+Click a badge, then *Runtime → Run all* (or run the cells one by one from the top). Use a CPU runtime. If the setup cell says it restarted the runtime to load pinned packages, run the notebook again from the top.
+
+## Running locally
+
+You need Python 3.12, Java 17 and the PostgreSQL server programs (14 or later; `initdb` and `pg_ctl` on the `PATH` or under `/usr/lib/postgresql`). The notebooks start their own private database on 127.0.0.1; they never touch an existing one.
+
+```sh
+git clone https://github.com/Muhammads786/data-foundations-books.git
+cd data-foundations-books
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook
+```
+
+## Tested versions
+
+Python 3.12 · Java 17 · PostgreSQL 16 · PySpark 4.0.1 · pandas 2.2.3 · NumPy 2.2.6 · PyArrow 19.0.1 · psycopg2-binary 2.9.10 · Matplotlib 3.10.1 · scikit-learn 1.10.0 · SciPy 1.18.1 · statsmodels 0.15.0 · joblib 1.6.0 · PostgreSQL JDBC 42.7.4. The exact pins are in [`requirements.txt`](requirements.txt). The GitHub Actions workflow runs every notebook in a clean environment on every push and pull request.
+
+## Releases
+
+When a book edition is final, the repository is tagged `{book-folder}-v{edition}` (for example `data-information-analytics-v1.0`) on the commit that matches the published book, and the book's copyright page names that tag. After a tag, notebooks change only with a new tag and a matching book revision.
+
+## Licence
+
+- **Code** (notebooks' code cells, `kit/`, `tools/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din.
+- **Book text** (the headings and text in the notebooks' Markdown cells): © 2026 Muhammad Salah-ud-Din, [CC BY-NC-ND 4.0](LICENSE-TEXT-CC-BY-NC-ND-4.0.txt).
+
+Southern Bless Traders and all its people, stores and data are fictional.

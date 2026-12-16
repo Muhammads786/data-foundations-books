@@ -164,6 +164,12 @@ def _free_port():
             return s.getsockname()[1]
 
 
+def _random_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
 def start_postgres(work: Path):
     """initdb + start a private cluster that listens on 127.0.0.1 only; stopped at exit."""
     bindir = _pg_bindir()
@@ -181,13 +187,20 @@ def start_postgres(work: Path):
     pwfile.write_text(PG_PASSWORD + "\n")
     if prefix:
         os.chown(pwfile, pg.pw_uid, pg.pw_gid)
-    port = _free_port()
     env = {k: v for k, v in os.environ.items() if not k.startswith("PG")}
     _run([*prefix, bindir / "initdb", "-D", cluster / "db", "-A", "scram-sha-256", "-U", PG_USER,
           "--pwfile", pwfile, "--locale=C", "--encoding=UTF8"], env=env)
     pwfile.unlink()
-    _run([*prefix, bindir / "pg_ctl", "-D", cluster / "db", "-l", cluster / "postgres.log", "-o",
-          f"-h 127.0.0.1 -p {port} -c unix_socket_directories=''", "-w", "start"], env=env)
+    for attempt in range(5):  # another server may take the port between check and start
+        port = _free_port() if attempt == 0 else _random_port()
+        try:
+            _run([*prefix, bindir / "pg_ctl", "-D", cluster / "db", "-l", cluster / "postgres.log",
+                  "-o", f"-h 127.0.0.1 -p {port} -c unix_socket_directories=''", "-w", "start"],
+                 env=env)
+            break
+        except RuntimeError:
+            if attempt == 4:
+                raise
     atexit.register(lambda: subprocess.run(
         [*prefix, str(bindir / "pg_ctl"), "-D", str(cluster / "db"), "-m", "fast", "-w", "stop"],
         capture_output=True))

@@ -1,0 +1,49 @@
+name: notebooks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      notebooks: ${{ steps.ls.outputs.notebooks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ls
+        run: echo "notebooks=$(ls */ch*.ipynb | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  run:
+    # One job per notebook, as in Colab: each builds its own lab database from scratch.
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        notebook: ${{ fromJson(needs.list.outputs.notebooks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: PostgreSQL server binaries
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install postgresql
+          sudo systemctl stop postgresql || true
+      - name: Python packages
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install pytest==9.2.0 nbmake==1.5.5
+      - name: Execute ${{ matrix.notebook }}
+        env:
+          SPARK_DRIVER_MEMORY: 4g
+        run: pytest --nbmake --nbmake-timeout=5400 "${{ matrix.notebook }}"
