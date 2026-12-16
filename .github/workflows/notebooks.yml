@@ -42,6 +42,11 @@ jobs:
             sudo apt-get -y -qq install postgresql
           fi
           sudo systemctl stop postgresql || true
+      - name: Cache the PostgreSQL JDBC driver
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/dflab
+          key: dflab-jdbc-42.7.4
       - name: Python packages
         run: |
           python -m pip install -r requirements.txt

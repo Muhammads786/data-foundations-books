@@ -256,6 +256,66 @@ def provision_role(prefix, schemas):
     os.environ.update(PGUSER=role, PGPASSWORD=password)
 
 
+JDBC = dict(
+    version="42.7.4",
+    sha256="188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e",
+    urls=["https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
+          "https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar"],
+)
+
+
+def local_jdbc_repo(work: Path):
+    """Serve the PostgreSQL JDBC driver to Spark from a local Maven-style folder.
+
+    sct_lab asks Spark for the package org.postgresql:postgresql:42.7.4. Instead of letting
+    Spark's resolver query Maven Central at every start, dflab downloads that one jar once
+    (checking its SHA-256), puts it in a local repository and points Spark's resolver at it
+    first (spark.jars.ivySettings). Same driver, fewer network calls.
+    """
+    import hashlib
+    import urllib.request
+
+    cache = Path(os.environ.get("DFLAB_CACHE", Path.home() / ".cache" / "dflab"))
+    cache.mkdir(parents=True, exist_ok=True)
+    jar = cache / f"postgresql-{JDBC['version']}.jar"
+    ok = jar.is_file() and hashlib.sha256(jar.read_bytes()).hexdigest() == JDBC["sha256"]
+    for attempt in range(6):
+        if ok:
+            break
+        url = JDBC["urls"][attempt % len(JDBC["urls"])]
+        try:
+            data = urllib.request.urlopen(url, timeout=60).read()
+            if hashlib.sha256(data).hexdigest() == JDBC["sha256"]:
+                jar.write_bytes(data)
+                ok = True
+                break
+        except OSError:
+            pass
+        time.sleep(5 * (attempt + 1))
+    if not ok:
+        raise RuntimeError("Could not download the PostgreSQL JDBC driver 42.7.4 from Maven Central")
+    repo = work / ".m2repo"
+    d = repo / "org" / "postgresql" / "postgresql" / JDBC["version"]
+    d.mkdir(parents=True)
+    shutil.copy(jar, d / jar.name)
+    (d / f"postgresql-{JDBC['version']}.pom").write_text(
+        '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>'
+        f"<groupId>org.postgresql</groupId><artifactId>postgresql</artifactId>"
+        f"<version>{JDBC['version']}</version><packaging>jar</packaging></project>\n")
+    settings = work / ".ivysettings.xml"
+    settings.write_text(f"""<ivysettings>
+  <settings defaultResolver="chain"/>
+  <resolvers>
+    <chain name="chain" returnFirst="true">
+      <ibiblio name="local" m2compatible="true" root="{repo.as_uri()}"/>
+      <ibiblio name="central" m2compatible="true"/>
+    </chain>
+  </resolvers>
+</ivysettings>
+""")
+    return settings
+
+
 def prefetch_jdbc(work: Path, attempts=4):
     """Start Spark once, so its PostgreSQL JDBC driver is fetched from Maven Central now.
 
@@ -359,7 +419,11 @@ def setup_lab(book, chapter):
     _say("Loaded the SCT dataset 1.1.0 (seed 2026, small) into schema raw")
     conf = work / ".spark-conf"  # quiet Spark: no console progress bars in the notebook
     conf.mkdir()
-    (conf / "spark-defaults.conf").write_text("spark.ui.showConsoleProgress false\n")
+    ivy = local_jdbc_repo(work)
+    (conf / "spark-defaults.conf").write_text(
+        "spark.ui.showConsoleProgress false\n"
+        f"spark.jars.ivySettings {ivy}\n"
+        f"spark.jars.ivy {work / '.ivy'}\n")
     os.environ["SPARK_CONF_DIR"] = str(conf)
     prefetch_jdbc(work)
     _say("Spark is ready, with the PostgreSQL JDBC driver 42.7.4")
