@@ -7,9 +7,11 @@ Each notebook runs in its own new kernel from its own folder (as in Colab and nb
 Exits non-zero if any cell raises an error.
 
 Before saving, stderr chunks that are only the Java/Spark start-up log (JVM options, Ivy
-fetching the JDBC driver, Spark's log4j banner, Hadoop native-library warning) are removed:
+fetching the JDBC driver, Spark's log4j banner, Hadoop native-library warning, and Ivy's
+one-line "loading settings" note on stdout) are removed:
 they depend on the machine and are not part of the book's output. Other stderr is kept.
 """
+
 import re
 import sys
 import time
@@ -18,14 +20,14 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-
 JVM_NOISE = re.compile(
     r"^(Picked up (JAVA_TOOL_OPTIONS|_JAVA_OPTIONS)|WARNING: Using incubator modules|"
     r":: |Ivy Default Cache|The jars for the packages|org\.postgresql#|\tconfs:|\tfound |"
     r"\t:: |\t[-|]|\t\||\torg\.|downloading https://repo|\t\[SUCCESSFUL|"
     r"\d\d/\d\d/\d\d \d\d:\d\d:\d\d WARN (NativeCodeLoader|Utils)|"
     r"Using Spark's default log4j|Setting default log level|To adjust logging level|"
-    r"\t\d+ artifacts copied|\[Stage \d+:|\s*$)")
+    r"\t\d+ artifacts copied|\[Stage \d+:|\s*$)"
+)
 
 
 def strip_jvm_noise(nb):
@@ -34,6 +36,11 @@ def strip_jvm_noise(nb):
             continue
         keep = []
         for o in cell.get("outputs", []):
+            if o.output_type == "stream" and o.name == "stdout":
+                # Ivy writes this one line to the JVM's stdout when Spark starts
+                lines = [x for x in o.text.split("\n") if x.strip()]
+                if lines and all(x.startswith(":: loading settings :: ") for x in lines):
+                    continue
             if o.output_type == "stream" and o.name == "stderr":
                 text = o.text.replace("\r", "\n")
                 if all(JVM_NOISE.match(line) for line in text.split("\n")):
@@ -47,8 +54,12 @@ def main(paths):
     for p in map(Path, paths):
         t0 = time.time()
         nb = nbformat.read(p, as_version=4)
-        client = NotebookClient(nb, timeout=3600, kernel_name="python3",
-                                resources={"metadata": {"path": str(p.parent.resolve())}})
+        client = NotebookClient(
+            nb,
+            timeout=3600,
+            kernel_name="python3",
+            resources={"metadata": {"path": str(p.parent.resolve())}},
+        )
         try:
             client.execute()
             status = "OK"

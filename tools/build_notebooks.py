@@ -12,6 +12,7 @@ Run this only when a book revision changes its lab code; then execute the notebo
 (tools/run_notebooks.py) and commit them with their outputs. After that the notebooks are
 the source of truth for the book's code.
 """
+
 import json
 import re
 import sys
@@ -59,25 +60,31 @@ def md(text):
 
 def code(text, tags=None):
     meta = {"tags": tags} if tags else {}
-    return {"cell_type": "code", "metadata": meta, "execution_count": None, "outputs": [],
-            "source": text.rstrip("\n")}
+    return {
+        "cell_type": "code",
+        "metadata": meta,
+        "execution_count": None,
+        "outputs": [],
+        "source": text.rstrip("\n"),
+    }
 
 
 def setup_cell(book, chapter):
-    return f'''# Lab setup for this notebook (not printed in the book). Run it first.
-# Colab: installs the pinned packages, Java and PostgreSQL, then builds the lab database.
+    return f"""# Lab setup for this notebook (not printed in the book). Run it first.
+# In Colab it installs the pinned packages, Java and PostgreSQL, then builds the lab.
 import os, subprocess, sys
 
+REPO = "https://{REPO_URL}"
 KIT = "../kit"
 if not os.path.isdir(KIT):  # Colab: fetch the lab kit from the book's code repository
     KIT = "/content/data-foundations-books/kit"
     if not os.path.isdir(KIT):
-        subprocess.run(["git", "clone", "-q", "--depth", "1",
-                        "https://{REPO_URL}", "/content/data-foundations-books"], check=True)
+        clone = ["git", "clone", "-q", "--depth", "1", REPO, os.path.dirname(KIT)]
+        subprocess.run(clone, check=True)
 sys.path.insert(0, os.path.abspath(KIT))
 from dflab import setup_lab
 
-setup_lab("{book}", {chapter})'''
+setup_lab("{book}", {chapter})"""
 
 
 def build(book, src: Path, out: Path):
@@ -88,7 +95,8 @@ def build(book, src: Path, out: Path):
     title = re.sub(r"^Chapter\s+\d+\s*[—:-]\s*", "", title_line)
     nb_name = f"ch{number:02d}.ipynb"
     url = f"{COLAB}/{book}/{nb_name}"
-    cells = [md(f"""# {BOOK_TITLES[book]}
+    cells = [
+        md(f"""# {BOOK_TITLES[book]}
 ## Chapter {number}: {title}
 
 [![Open In Colab]({BADGE})]({url})
@@ -98,7 +106,9 @@ The code lab for this chapter. Run the cells in order, top to bottom: later cell
 The first code cell is not in the book: it builds the lab (PostgreSQL, PySpark and the seed-2026 dataset) and replays the earlier chapters, so the database is in the state this chapter starts from. In Colab it takes a few minutes. Every other cell holds exactly the code printed in the book, and the outputs saved here are the ones the book reports. Timings vary by machine.
 
 Text © {YEAR} {AUTHOR}, {TEXT_LICENCE}; code MIT License. {CREDIT}"""),
-             md("### Lab setup"), code(setup_cell(book, number), ["dflab-setup"])]
+        md("### Lab setup"),
+        code(setup_cell(book, number), ["dflab-setup"]),
+    ]
     headings = [(h.start(), h[2]) for h in HEADING.finditer(text)]
     last_heading = None
     blocks = 0
@@ -111,16 +121,32 @@ Text © {YEAR} {AUTHOR}, {TEXT_LICENCE}; code MIT License. {CREDIT}"""),
             last_heading = heading
         reason = illustrative(src.name, i, lang, body)
         if reason:
-            cells.append(md(f"*Illustrative only, not run: {reason}.*\n\n```{lang}\n{body.rstrip()}\n```"))
+            cells.append(
+                md(
+                    f"*Illustrative only, not run: {reason}.*\n\n```{lang}\n{body.rstrip()}\n```"
+                )
+            )
             continue
         cells.append(code(("%%sql\n" + body) if lang == "sql" else body))
         blocks += 1
-    nb = {"cells": cells, "metadata": {
-        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-        "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+    nb = {
+        "cells": cells,
+        "metadata": {
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
+            "language_info": {"name": "python"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
     for j, c in enumerate(nb["cells"]):
         c["id"] = f"{book[:4]}-ch{number:02d}-{j:03d}"
-    (out / nb_name).write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (out / nb_name).write_text(
+        json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     return nb_name, title, blocks
 
 
@@ -134,9 +160,15 @@ def main(book, manuscript):
         rows.append(build(book, src, out))
     for name, title, n in rows:
         print(f"{name}  {n:3d} code cells  {title}")
-    (out / "chapters.json").write_text(json.dumps(
-        [{"notebook": n, "title": t, "code_cells": c} for n, t, c in rows], indent=1,
-        ensure_ascii=False) + "\n", encoding="utf-8")
+    (out / "chapters.json").write_text(
+        json.dumps(
+            [{"notebook": n, "title": t, "code_cells": c} for n, t, c in rows],
+            indent=1,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

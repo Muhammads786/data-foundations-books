@@ -6,6 +6,7 @@ Each chapter runs in a fresh namespace, as in the book's lab harness: ``%%sql`` 
 PostgreSQL, Python cells run with ``display = print``. The setup cell is skipped. Any error
 stops the replay with a non-zero exit code.
 """
+
 import ast
 import json
 import sys
@@ -51,7 +52,9 @@ def main(paths):
                 run_python(src, f"{path}#{i}", ns)
             n += 1
         spark = ns.get("spark")
-        print(f"=== {Path(path).name}: {n} cells in {time.time() - t0:.0f} s", flush=True)
+        print(
+            f"=== {Path(path).name}: {n} cells in {time.time() - t0:.0f} s", flush=True
+        )
         if spark is not None and hasattr(spark, "stop"):
             pass  # one Spark session per process, shared like the harness
     return 0

@@ -42,8 +42,18 @@ BOOKS = {
         needs=["data-information-analytics"],
         role_prefix="ds_",
         schemas=[
-            "ds_core", "ds_stats", "ds_ops", "ds_features", "ds_models", "ds_forecast",
-            "ds_anomaly", "ds_text", "ds_causal", "ds_experiment", "ds_addon", "ds_capstone",
+            "ds_core",
+            "ds_stats",
+            "ds_ops",
+            "ds_features",
+            "ds_models",
+            "ds_forecast",
+            "ds_anomaly",
+            "ds_text",
+            "ds_causal",
+            "ds_experiment",
+            "ds_addon",
+            "ds_capstone",
         ],
         large_for=22,  # Chapter 22 reads the seed-2026 large dataset
         # Chapter 22 only writes Parquet files under scale_out/ that no later chapter reads,
@@ -67,7 +77,11 @@ def _pins():
 
 
 def in_colab():
-    return "google.colab" in sys.modules or Path("/content").is_dir() and "COLAB_RELEASE_TAG" in os.environ
+    return (
+        "google.colab" in sys.modules
+        or Path("/content").is_dir()
+        and "COLAB_RELEASE_TAG" in os.environ
+    )
 
 
 def _say(msg):
@@ -77,7 +91,9 @@ def _say(msg):
 def _run(cmd, **kw):
     r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
     if r.returncode:
-        raise RuntimeError(f"Command failed: {' '.join(map(str, cmd))}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
+        raise RuntimeError(
+            f"Command failed: {' '.join(map(str, cmd))}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}"
+        )
     return r
 
 
@@ -101,12 +117,26 @@ def ensure_packages():
             + ". Run: pip install -r requirements.txt"
         )
     _say("Installing the pinned Python packages (about 1-2 minutes) ...")
-    _run([sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check",
-          *[f"{n}=={v}" for n, (_, v) in wrong.items()]])
-    loaded = [n for n in wrong if n.replace("-binary", "").replace("-", "_") in sys.modules]
+    _run(
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "-q",
+            "--disable-pip-version-check",
+            *[f"{n}=={v}" for n, (_, v) in wrong.items()],
+        ]
+    )
+    loaded = [
+        n for n in wrong if n.replace("-binary", "").replace("-", "_") in sys.modules
+    ]
     if loaded:
-        _say("Restarting the runtime to load " + ", ".join(loaded)
-             + ". When it reconnects, run this cell again.")
+        _say(
+            "Restarting the runtime to load "
+            + ", ".join(loaded)
+            + ". When it reconnects, run this cell again."
+        )
         time.sleep(1)
         os.kill(os.getpid(), 9)
 
@@ -114,11 +144,15 @@ def ensure_packages():
 # ---------------------------------------------------------------------- Java + PostgreSQL
 def _pg_bindir():
     try:
-        return Path(subprocess.check_output(["pg_config", "--bindir"], text=True).strip())
+        return Path(
+            subprocess.check_output(["pg_config", "--bindir"], text=True).strip()
+        )
     except (OSError, subprocess.CalledProcessError):
         pass
-    found = sorted(Path("/usr/lib/postgresql").glob("*/bin/initdb"),
-                   key=lambda p: int(p.parents[1].name) if p.parents[1].name.isdigit() else 0)
+    found = sorted(
+        Path("/usr/lib/postgresql").glob("*/bin/initdb"),
+        key=lambda p: int(p.parents[1].name) if p.parents[1].name.isdigit() else 0,
+    )
     return found[-1].parent if found else None
 
 
@@ -144,7 +178,11 @@ def ensure_system():
         need.append("postgresql")
     if need:
         if not (in_colab() and os.geteuid() == 0 and shutil.which("apt-get")):
-            raise RuntimeError("Install " + " and ".join(need) + " first (see README: Running locally).")
+            raise RuntimeError(
+                "Install "
+                + " and ".join(need)
+                + " first (see README: Running locally)."
+            )
         _say("Installing " + ", ".join(need) + " with apt (about 1 minute) ...")
         env = {**os.environ, "DEBIAN_FRONTEND": "noninteractive"}
         subprocess.run(["apt-get", "-qq", "update"], capture_output=True, env=env)
@@ -191,24 +229,68 @@ def start_postgres(work: Path):
     if prefix:
         os.chown(pwfile, pg.pw_uid, pg.pw_gid)
     env = {k: v for k, v in os.environ.items() if not k.startswith("PG")}
-    _run([*prefix, bindir / "initdb", "-D", cluster / "db", "-A", "scram-sha-256", "-U", PG_USER,
-          "--pwfile", pwfile, "--locale=C", "--encoding=UTF8"], env=env)
+    _run(
+        [
+            *prefix,
+            bindir / "initdb",
+            "-D",
+            cluster / "db",
+            "-A",
+            "scram-sha-256",
+            "-U",
+            PG_USER,
+            "--pwfile",
+            pwfile,
+            "--locale=C",
+            "--encoding=UTF8",
+        ],
+        env=env,
+    )
     pwfile.unlink()
     for attempt in range(5):  # another server may take the port between check and start
         port = _free_port() if attempt == 0 else _random_port()
         try:
-            _run([*prefix, bindir / "pg_ctl", "-D", cluster / "db", "-l", cluster / "postgres.log",
-                  "-o", f"-h 127.0.0.1 -p {port} -c unix_socket_directories=''", "-w", "start"],
-                 env=env)
+            _run(
+                [
+                    *prefix,
+                    bindir / "pg_ctl",
+                    "-D",
+                    cluster / "db",
+                    "-l",
+                    cluster / "postgres.log",
+                    "-o",
+                    f"-h 127.0.0.1 -p {port} -c unix_socket_directories=''",
+                    "-w",
+                    "start",
+                ],
+                env=env,
+            )
             break
         except RuntimeError:
             if attempt == 4:
                 raise
-    atexit.register(lambda: subprocess.run(
-        [*prefix, str(bindir / "pg_ctl"), "-D", str(cluster / "db"), "-m", "fast", "-w", "stop"],
-        capture_output=True))
-    os.environ.update(PGHOST="127.0.0.1", PGPORT=str(port), PGUSER=PG_USER,
-                      PGPASSWORD=PG_PASSWORD, PGDATABASE="postgres")
+    atexit.register(
+        lambda: subprocess.run(
+            [
+                *prefix,
+                str(bindir / "pg_ctl"),
+                "-D",
+                str(cluster / "db"),
+                "-m",
+                "fast",
+                "-w",
+                "stop",
+            ],
+            capture_output=True,
+        )
+    )
+    os.environ.update(
+        PGHOST="127.0.0.1",
+        PGPORT=str(port),
+        PGUSER=PG_USER,
+        PGPASSWORD=PG_PASSWORD,
+        PGDATABASE="postgres",
+    )
     _run([bindir / "createdb", PG_DB])
     os.environ["PGDATABASE"] = PG_DB
     return port
@@ -222,10 +304,20 @@ def build_dataset(work: Path, large=False):
     meta = json.loads((data / "small" / "_metadata.json").read_text())
     if any(meta.get(k) != v for k, v in DATASET.items()):
         raise RuntimeError(f"Unexpected dataset metadata: {meta}")
-    _run([sys.executable, KIT / "loader" / "load_postgres.py", "--data", data / "small",
-          "--schema-sql", KIT / "sql" / "01_raw_schema.sql"])
+    _run(
+        [
+            sys.executable,
+            KIT / "loader" / "load_postgres.py",
+            "--data",
+            data / "small",
+            "--schema-sql",
+            KIT / "sql" / "01_raw_schema.sql",
+        ]
+    )
     if large:
-        _say("Generating the seed-2026 large dataset for Chapter 22 (a few minutes) ...")
+        _say(
+            "Generating the seed-2026 large dataset for Chapter 22 (a few minutes) ..."
+        )
         _run([sys.executable, gen, "--size", "large", "--seed", "2026", "--out", data])
 
 
@@ -236,31 +328,50 @@ def provision_role(prefix, schemas):
 
     role, password = f"df_{prefix}runtime", "lab"
     with psycopg2.connect() as conn, conn.cursor() as cur:
-        cur.execute(sql.SQL("REVOKE CREATE, TEMPORARY ON DATABASE {} FROM PUBLIC").format(
-            sql.Identifier(PG_DB)))
+        cur.execute(
+            sql.SQL("REVOKE CREATE, TEMPORARY ON DATABASE {} FROM PUBLIC").format(
+                sql.Identifier(PG_DB)
+            )
+        )
         cur.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
-        cur.execute(sql.SQL(
-            "CREATE ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION "
-            "NOBYPASSRLS PASSWORD %s").format(sql.Identifier(role)), (password,))
-        cur.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
-            sql.Identifier(PG_DB), sql.Identifier(role)))
-        cur.execute("SELECT nspname FROM pg_namespace WHERE nspname IN "
-                    "('raw','clean','dw','dq','governance','analysis')")
+        cur.execute(
+            sql.SQL(
+                "CREATE ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION "
+                "NOBYPASSRLS PASSWORD %s"
+            ).format(sql.Identifier(role)),
+            (password,),
+        )
+        cur.execute(
+            sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
+                sql.Identifier(PG_DB), sql.Identifier(role)
+            )
+        )
+        cur.execute(
+            "SELECT nspname FROM pg_namespace WHERE nspname IN "
+            "('raw','clean','dw','dq','governance','analysis')"
+        )
         for (schema,) in cur.fetchall():
             ident = (sql.Identifier(schema), sql.Identifier(role))
             cur.execute(sql.SQL("GRANT USAGE ON SCHEMA {} TO {}").format(*ident))
-            cur.execute(sql.SQL("GRANT SELECT ON ALL TABLES IN SCHEMA {} TO {}").format(*ident))
+            cur.execute(
+                sql.SQL("GRANT SELECT ON ALL TABLES IN SCHEMA {} TO {}").format(*ident)
+            )
         for schema in schemas:
-            cur.execute(sql.SQL("CREATE SCHEMA {} AUTHORIZATION {}").format(
-                sql.Identifier(schema), sql.Identifier(role)))
+            cur.execute(
+                sql.SQL("CREATE SCHEMA {} AUTHORIZATION {}").format(
+                    sql.Identifier(schema), sql.Identifier(role)
+                )
+            )
     os.environ.update(PGUSER=role, PGPASSWORD=password)
 
 
 JDBC = dict(
     version="42.7.4",
     sha256="188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e",
-    urls=["https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
-          "https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar"],
+    urls=[
+        "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
+        "https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
+    ],
 )
 
 
@@ -278,7 +389,9 @@ def local_jdbc_repo(work: Path):
     cache = Path(os.environ.get("DFLAB_CACHE", Path.home() / ".cache" / "dflab"))
     cache.mkdir(parents=True, exist_ok=True)
     jar = cache / f"postgresql-{JDBC['version']}.jar"
-    ok = jar.is_file() and hashlib.sha256(jar.read_bytes()).hexdigest() == JDBC["sha256"]
+    ok = (
+        jar.is_file() and hashlib.sha256(jar.read_bytes()).hexdigest() == JDBC["sha256"]
+    )
     for attempt in range(6):
         if ok:
             break
@@ -293,7 +406,9 @@ def local_jdbc_repo(work: Path):
             pass
         time.sleep(5 * (attempt + 1))
     if not ok:
-        raise RuntimeError("Could not download the PostgreSQL JDBC driver 42.7.4 from Maven Central")
+        raise RuntimeError(
+            "Could not download the PostgreSQL JDBC driver 42.7.4 from Maven Central"
+        )
     repo = work / ".m2repo"
     d = repo / "org" / "postgresql" / "postgresql" / JDBC["version"]
     d.mkdir(parents=True)
@@ -301,7 +416,8 @@ def local_jdbc_repo(work: Path):
     (d / f"postgresql-{JDBC['version']}.pom").write_text(
         '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>'
         f"<groupId>org.postgresql</groupId><artifactId>postgresql</artifactId>"
-        f"<version>{JDBC['version']}</version><packaging>jar</packaging></project>\n")
+        f"<version>{JDBC['version']}</version><packaging>jar</packaging></project>\n"
+    )
     settings = work / ".ivysettings.xml"
     settings.write_text(f"""<ivysettings>
   <settings defaultResolver="chain"/>
@@ -326,21 +442,33 @@ def prefetch_jdbc(work: Path, attempts=4):
     code = "from sct_lab import spark_session; spark_session().stop()"
     env = {**os.environ, "PYTHONPATH": str(KIT / "lab")}
     for i in range(attempts):
-        r = subprocess.run([sys.executable, "-c", code], cwd=work, env=env,
-                           capture_output=True, text=True)
+        r = subprocess.run(
+            [sys.executable, "-c", code],
+            cwd=work,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
         if r.returncode == 0:
             return
         if i < attempts - 1:
-            _say(f"  Spark could not fetch the JDBC driver yet; retrying in {15 * (i + 1)} s")
+            _say(
+                f"  Spark could not fetch the JDBC driver yet; retrying in {15 * (i + 1)} s"
+            )
             time.sleep(15 * (i + 1))
-    raise RuntimeError("Spark could not start or fetch the PostgreSQL JDBC driver:\n"
-                       + r.stderr[-3000:])
+    raise RuntimeError(
+        "Spark could not start or fetch the PostgreSQL JDBC driver:\n"
+        + r.stderr[-3000:]
+    )
 
 
 # ---------------------------------------------------------------------- replay
 def notebooks(book):
     folder = REPO / book
-    return sorted(folder.glob("ch*.ipynb"), key=lambda p: (int("".join(filter(str.isdigit, p.stem))), p.stem))
+    return sorted(
+        folder.glob("ch*.ipynb"),
+        key=lambda p: (int("".join(filter(str.isdigit, p.stem))), p.stem),
+    )
 
 
 def chapter_number(path):
@@ -350,7 +478,11 @@ def chapter_number(path):
 def replay(book, upto, work: Path):
     """Run the code of chapters before ``upto`` of ``book`` in a separate Python process."""
     skip = BOOKS[book].get("replay_skip", set())
-    todo = [nb for nb in notebooks(book) if chapter_number(nb) < upto and chapter_number(nb) not in skip]
+    todo = [
+        nb
+        for nb in notebooks(book)
+        if chapter_number(nb) < upto and chapter_number(nb) not in skip
+    ]
     if not todo:
         return
     log = work / f".replay-{book}.log"
@@ -358,11 +490,18 @@ def replay(book, upto, work: Path):
     nums = [chapter_number(nb) for nb in todo]
     skipped = sorted(skip & set(range(nums[0], nums[-1])))
     note = f" (Chapter {skipped[0]} is not needed)" if skipped else ""
-    _say(f"Replaying {book} chapters {nums[0]}-{nums[-1]}{note} to rebuild the starting state ...")
+    _say(
+        f"Replaying {book} chapters {nums[0]}-{nums[-1]}{note} to rebuild the starting state ..."
+    )
     env = {**os.environ, "MPLBACKEND": "Agg", "PYTHONPATH": f"{KIT / 'lab'}:{KIT}"}
     with log.open("w") as f:
-        r = subprocess.run([sys.executable, "-m", "dflab.replay", *map(str, todo)],
-                           cwd=work, env=env, stdout=f, stderr=subprocess.STDOUT)
+        r = subprocess.run(
+            [sys.executable, "-m", "dflab.replay", *map(str, todo)],
+            cwd=work,
+            env=env,
+            stdout=f,
+            stderr=subprocess.STDOUT,
+        )
     if r.returncode:
         tail = log.read_text()[-3000:]
         raise RuntimeError(f"Replay of earlier chapters failed (log {log}):\n{tail}")
@@ -381,6 +520,7 @@ def _install_display():
 
     register(ip)
     plain = ip.display_formatter.formatters["text/plain"]
+
     def as_printed(obj, p, cycle):  # what print() shows, as in the book's lab harness
         p.text(obj.to_string() if hasattr(obj, "to_string") else str(obj))
 
@@ -390,7 +530,9 @@ def _install_display():
     ip.user_ns["display"] = print
     import pandas as pd
 
-    pd.set_option("display.expand_frame_repr", False)  # print wide tables on one line, as the book does
+    pd.set_option(
+        "display.expand_frame_repr", False
+    )  # print wide tables on one line, as the book does
     try:
         ip.run_line_magic("matplotlib", "inline")
     except Exception:
@@ -414,7 +556,9 @@ def setup_lab(book, chapter):
     work = Path(tempfile.mkdtemp(prefix=f"sct-lab-{book}-ch{chapter:02d}-", dir=parent))
     _say(f"Working folder: {work}")
     port = start_postgres(work)
-    _say(f"PostgreSQL {_server_version()} running on 127.0.0.1:{port}, database '{PG_DB}'")
+    _say(
+        f"PostgreSQL {_server_version()} running on 127.0.0.1:{port}, database '{PG_DB}'"
+    )
     build_dataset(work, large=cfg.get("large_for") == chapter)
     _say("Loaded the SCT dataset 1.1.0 (seed 2026, small) into schema raw")
     conf = work / ".spark-conf"  # quiet Spark: no console progress bars in the notebook
@@ -423,7 +567,8 @@ def setup_lab(book, chapter):
     (conf / "spark-defaults.conf").write_text(
         "spark.ui.showConsoleProgress false\n"
         f"spark.jars.ivySettings {ivy}\n"
-        f"spark.jars.ivy {work / '.ivy'}\n")
+        f"spark.jars.ivy {work / '.ivy'}\n"
+    )
     os.environ["SPARK_CONF_DIR"] = str(conf)
     prefetch_jdbc(work)
     _say("Spark is ready, with the PostgreSQL JDBC driver 42.7.4")
@@ -440,7 +585,9 @@ def setup_lab(book, chapter):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
     _install_display()
-    _say(f"Ready for Chapter {chapter} ({time.time() - t0:.0f} s; timings vary by machine)")
+    _say(
+        f"Ready for Chapter {chapter} ({time.time() - t0:.0f} s; timings vary by machine)"
+    )
     return work
 
 

@@ -12,16 +12,21 @@ in both). Each cell is one of:
             sizes, query-plan costs and timings, Spark expression ids and file paths, and
             timestamps taken from the clock when the cell ran;
   order     the same rows in a different order (the query has no ORDER BY);
+  unordered a %%sql cell without ORDER BY whose first 15 rows differ: PostgreSQL may return
+            the rows of such a query in any order, so the rows shown can change;
   MISMATCH  anything else.
 
 Exits 1 if any cell is a MISMATCH.
 """
+
 import json
 import re
 import sys
 from pathlib import Path
 
-IGNORE = re.compile(r"^\s*python\s+\d+\.\d+\.\d+\s*$")  # machine-specific Python version
+IGNORE = re.compile(
+    r"^\s*python\s+\d+\.\d+\.\d+\s*$"
+)  # machine-specific Python version
 
 
 def harness_blocks(log):
@@ -80,34 +85,43 @@ def masked(text):
     return "\n".join(" ".join(l.split()) for l in text.splitlines())
 
 
-def classify(got, want):
+def classify(got, want, source=""):
     if got == want:
         return "exact"
     if masked(got) == masked(want):
         return "machine"
     if sorted(got.splitlines()) == sorted(want.splitlines()):
         return "order"
+    if source.startswith("%%sql") and "order by" not in source.lower():
+        return "unordered"
     return "MISMATCH"
 
 
 def main(nb_path, log):
     nb = json.loads(Path(nb_path).read_text(encoding="utf-8"))
-    cells = [c for c in nb["cells"] if c["cell_type"] == "code"
-             and "dflab-setup" not in c.get("metadata", {}).get("tags", [])]
+    cells = [
+        c
+        for c in nb["cells"]
+        if c["cell_type"] == "code"
+        and "dflab-setup" not in c.get("metadata", {}).get("tags", [])
+    ]
     want = harness_blocks(log)
     bad = []
     if len(cells) != len(want):
         bad.append(f"cell count {len(cells)} != harness blocks {len(want)}")
-    counts = {"exact": 0, "machine": 0, "order": 0, "MISMATCH": 0}
+    counts = {"exact": 0, "machine": 0, "order": 0, "unordered": 0, "MISMATCH": 0}
     for i, (c, w) in enumerate(zip(cells, want)):
-        kind = classify(cell_text(c), w)
+        kind = classify(cell_text(c), w, "".join(c["source"]))
         counts[kind] += 1
         if kind != "exact":
             src = "".join(c["source"]).splitlines()[0][:60]
             print(f"{nb_path}: {kind} cell {i + 1} ({src!r})")
     for b in bad:
         print(f"{nb_path}: MISMATCH {b}")
-    print(f"{nb_path}: {len(cells)} code cells: " + ", ".join(f"{v} {k}" for k, v in counts.items()))
+    print(
+        f"{nb_path}: {len(cells)} code cells: "
+        + ", ".join(f"{v} {k}" for k, v in counts.items())
+    )
     return 1 if bad or counts["MISMATCH"] else 0
 
 

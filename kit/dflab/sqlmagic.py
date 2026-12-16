@@ -3,6 +3,7 @@
 The statement runs with autocommit on. If it returns rows, the first 15 are printed as a
 plain table, which is what the book shows.
 """
+
 import contextlib
 
 ROWS = 15
@@ -18,7 +19,11 @@ def run_sql(code):
             cur.execute(code)
             if cur.description:
                 cols = [c.name for c in cur.description]
-                print(pd.DataFrame(cur.fetchmany(ROWS), columns=cols).to_string(index=False))
+                print(
+                    pd.DataFrame(cur.fetchmany(ROWS), columns=cols).to_string(
+                        index=False
+                    )
+                )
 
 
 def register(ip):
