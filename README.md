@@ -48,6 +48,35 @@ The foundation volume: what data really is, its lifecycle, modelling, data quali
 | 30 · Capstone Project | [ch30.ipynb](data-information-analytics/ch30.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch30.ipynb) |
 | 31 · Choosing Your Path | [ch31.ipynb](data-information-analytics/ch31.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch31.ipynb) |
 
+### Volume 2: Data Engineering
+
+Pipelines you can trust: freshness and completeness, safe and repeatable loads, incremental pulls and change data, files, clocks and changing shapes, bounded repairs, orchestration, tests, monitoring, Spark performance, streams and a capstone delivery. Starts from the end state of Volume 1. Code as printed in review edition v0.9, with the v0.2 lab files. 22 notebooks in [`data-engineering/`](data-engineering/).
+
+| Chapter | Notebook | Colab |
+|---|---|---|
+| 1 · Your first shift: can we trust yesterday’s orders? | [ch01.ipynb](data-engineering/ch01.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch01.ipynb) |
+| 2 · Build the whole pipeline in one sitting | [ch02.ipynb](data-engineering/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch02.ipynb) |
+| 3 · Account for everything you pulled | [ch03.ipynb](data-engineering/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch03.ipynb) |
+| 4 · Make a write safe to repeat | [ch04.ipynb](data-engineering/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch04.ipynb) |
+| 5 · Decide which copy of an order counts | [ch05.ipynb](data-engineering/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch05.ipynb) |
+| 6 · Pick up where yesterday’s pull stopped | [ch06.ipynb](data-engineering/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch06.ipynb) |
+| 7 · Replay inserts, updates, and deletes | [ch07.ipynb](data-engineering/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch07.ipynb) |
+| 8 · Keep the original when you load a file | [ch08.ipynb](data-engineering/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch08.ipynb) |
+| 9 · Put mixed clocks on one timeline | [ch09.ipynb](data-engineering/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch09.ipynb) |
+| 10 · Keep loading when the input changes shape | [ch10.ipynb](data-engineering/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch10.ipynb) |
+| 11 · Repair a date range without touching the rest | [ch11.ipynb](data-engineering/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch11.ipynb) |
+| 12 · Hand a trustworthy order feed to the warehouse | [ch12.ipynb](data-engineering/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch12.ipynb) |
+| 13 · Check what the source promised | [ch13.ipynb](data-engineering/ch13.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch13.ipynb) |
+| 14 · Run the steps in the right order | [ch14.ipynb](data-engineering/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch14.ipynb) |
+| 15 · Catch bad data that looks right | [ch15.ipynb](data-engineering/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch15.ipynb) |
+| 16 · Know what failed before the business calls | [ch16.ipynb](data-engineering/ch16.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch16.ipynb) |
+| 17 · Find what slows a large batch | [ch17.ipynb](data-engineering/ch17.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch17.ipynb) |
+| 18 · Lay out files for the queries people run | [ch18.ipynb](data-engineering/ch18.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch18.ipynb) |
+| 19 · Replay a stream using files | [ch19.ipynb](data-engineering/ch19.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch19.ipynb) |
+| 20 · Alert on a freezer problem without crying wolf | [ch20.ipynb](data-engineering/ch20.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch20.ipynb) |
+| 21 · Restore a failed delivery and keep the evidence | [ch21.ipynb](data-engineering/ch21.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch21.ipynb) |
+| 22 · Deliver SCT orders complete and on time | [ch22.ipynb](data-engineering/ch22.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch22.ipynb) |
+
 ### Volume 4: Data Science
 
 Data science as four lenses (domain, data, statistics, code) on the same company: honest prediction, forecasting, anomalies, text, experiments and causal questions, and production. Starts from the end state of Volume 1. Code as printed in Chapters 1–12 v0.9 and Chapters 13–24 draft r3. 24 notebooks in [`data-science/`](data-science/).
@@ -81,10 +110,11 @@ Data science as four lenses (domain, data, statistics, code) on the same company
 
 ## How the notebooks work
 
-- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volume 4 notebooks first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
+- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volume 2 and Volume 4 notebooks first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
 - **Every other code cell is exactly the code printed in the book**, under the heading it is printed under. SQL cells start with `%%sql`, which runs them in PostgreSQL and prints the first 15 rows, as the book does.
 - **Saved outputs match the book.** The notebooks are saved executed, and every output was compared with the book's verified lab run. Lines that report a timing vary by machine.
 - **Network use.** This is the one difference from a fully offline notebook: the setup cell needs the internet to install packages (pip, and apt in Colab), to fetch this repository in Colab, and Spark downloads the PostgreSQL JDBC driver (42.7.4) from Maven Central. All data is generated inside the notebook; nothing else is downloaded.
+- **Volume 2 (Data Engineering) runs its labs through the author's Part runners.** Its lab files are in `data-engineering/labs/part1` to `part4`, exactly as released with the book (check them with `sha256sum -c SHA256SUMS` inside each Part folder). Its setup cell also creates the restricted learner role and the `lab` and `session` objects the book uses, and replays the earlier Volume 2 chapters with their checks. The next cell is the chapter's cell from the book's Part notebook (`lab.run(N)`, which runs the lab file and the author's checks and prints `PASS`). Printed SQL listings run with `psql` as the learner role, like `lab.query`, and print every result. The book's own Part notebooks need the foundation archives listed in its Appendix A; these chapter notebooks do not.
 - `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
 
 ## Running in Google Colab
@@ -105,7 +135,7 @@ jupyter notebook
 
 ## Tested versions
 
-Python 3.12 · Java 17 · PostgreSQL 16 · PySpark 4.0.1 · pandas 2.2.3 · NumPy 2.2.6 · PyArrow 19.0.1 · psycopg2-binary 2.9.10 · Matplotlib 3.10.1 · scikit-learn 1.10.0 · SciPy 1.18.1 · statsmodels 0.15.0 · joblib 1.6.0 · PostgreSQL JDBC 42.7.4. The exact pins are in [`requirements.txt`](requirements.txt). The GitHub Actions workflow runs every notebook in a clean environment on every push and pull request.
+Python 3.12 · Java 17 · PostgreSQL 16 · PySpark 4.0.1 · pytest 9.2.0 · pandas 2.2.3 · NumPy 2.2.6 · PyArrow 19.0.1 · psycopg2-binary 2.9.10 · Matplotlib 3.10.1 · scikit-learn 1.10.0 · SciPy 1.18.1 · statsmodels 0.15.0 · joblib 1.6.0 · PostgreSQL JDBC 42.7.4. The exact pins are in [`requirements.txt`](requirements.txt). The GitHub Actions workflow runs every notebook in a clean environment on every push and pull request.
 
 ## Releases
 
@@ -113,7 +143,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, and Volume 2's lab files in `data-engineering/labs/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.
