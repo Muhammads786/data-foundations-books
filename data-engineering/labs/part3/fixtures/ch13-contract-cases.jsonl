@@ -1,0 +1,12 @@
+{"case_id": "o1", "expected": "ACCEPT", "feed": "orders", "payload": {"currency": "AUD", "order_id": 1}, "version": 1}
+{"case_id": "o2", "expected": "ORDER_ID_REQUIRED", "feed": "orders", "payload": {"currency": "AUD", "order_id": null}, "version": 1}
+{"case_id": "o3", "expected": "CURRENCY_NOT_AUD", "feed": "orders", "payload": {"currency": "NZD", "order_id": 1}, "version": 1}
+{"case_id": "w1", "expected": "ACCEPT", "feed": "web_events", "payload": {"event_id": "02ce780f-3e19-4739-b19a-2b4cefcc8f31", "event_type": "product_view"}, "version": 1}
+{"case_id": "w2", "expected": "EVENT_TYPE_REQUIRED", "feed": "web_events", "payload": {"event_id": "02ce780f-3e19-4739-b19a-2b4cefcc8f31", "event_type": null}, "version": 1}
+{"case_id": "w3", "expected": "ACCEPT", "feed": "web_events", "payload": {"event_id": "02ce780f-3e19-4739-b19a-2b4cefcc8f31", "event_type": "product_view", "source_app": "mobile"}, "version": 2}
+{"case_id": "w4", "expected": "UNSUPPORTED_VERSION", "feed": "web_events", "payload": {"event_id": "02ce780f-3e19-4739-b19a-2b4cefcc8f31", "event_type": "product_view"}, "version": 3}
+{"case_id": "w5", "expected": "EVENT_ID_REQUIRED", "feed": "web_events", "payload": {"event_id": "", "event_type": "product_view"}, "version": 1}
+{"case_id": "r1", "expected": "ACCEPT", "feed": "reviews", "payload": {"rating": 4, "review_id": "RV0000001"}, "version": 1}
+{"case_id": "r2", "expected": "RATING_OUT_OF_RANGE", "feed": "reviews", "payload": {"rating": 6, "review_id": "RV0000001"}, "version": 1}
+{"case_id": "r3", "expected": "RATING_NOT_INTEGER", "feed": "reviews", "payload": {"rating": "4", "review_id": "RV0000001"}, "version": 1}
+{"case_id": "r4", "expected": "REVIEW_ID_REQUIRED", "feed": "reviews", "payload": {"rating": 4, "review_id": ""}, "version": 1}
