@@ -60,6 +60,13 @@ BOOKS = {
         # so the replay for Chapters 23-24 skips it (and the large dataset it needs).
         replay_skip={22},
     ),
+    # Volume 2's labs run through the author's Part runners (see dflab/df2.py).
+    "data-engineering": dict(
+        title="Data Engineering",
+        needs=["data-information-analytics"],
+        role_prefix="de_",
+        database="df_colab_sct_lab",
+    ),
 }
 
 PG_USER, PG_PASSWORD, PG_DB = "postgres", "postgres", "sct"
@@ -321,8 +328,13 @@ def build_dataset(work: Path, large=False):
         _run([sys.executable, gen, "--size", "large", "--seed", "2026", "--out", data])
 
 
-def provision_role(prefix, schemas):
-    """Restricted role for a track volume: owns its own schemas, reads the shared ones."""
+def provision_role(prefix, schemas, db=PG_DB, owned=True):
+    """Restricted role for a track volume: uses its own schemas, reads the shared ones.
+
+    owned=True makes the role the owner of its schemas; owned=False keeps the schemas
+    owned by the administrator and grants the role USAGE and CREATE on them (as the
+    series kit's provision_volume_role.py does, which Volume 2 was written against).
+    """
     import psycopg2
     from psycopg2 import sql
 
@@ -330,7 +342,7 @@ def provision_role(prefix, schemas):
     with psycopg2.connect() as conn, conn.cursor() as cur:
         cur.execute(
             sql.SQL("REVOKE CREATE, TEMPORARY ON DATABASE {} FROM PUBLIC").format(
-                sql.Identifier(PG_DB)
+                sql.Identifier(db)
             )
         )
         cur.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
@@ -343,7 +355,7 @@ def provision_role(prefix, schemas):
         )
         cur.execute(
             sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
-                sql.Identifier(PG_DB), sql.Identifier(role)
+                sql.Identifier(db), sql.Identifier(role)
             )
         )
         cur.execute(
@@ -357,12 +369,33 @@ def provision_role(prefix, schemas):
                 sql.SQL("GRANT SELECT ON ALL TABLES IN SCHEMA {} TO {}").format(*ident)
             )
         for schema in schemas:
-            cur.execute(
-                sql.SQL("CREATE SCHEMA {} AUTHORIZATION {}").format(
-                    sql.Identifier(schema), sql.Identifier(role)
+            ident = (sql.Identifier(schema), sql.Identifier(role))
+            if owned:
+                cur.execute(sql.SQL("CREATE SCHEMA {} AUTHORIZATION {}").format(*ident))
+            else:
+                cur.execute(sql.SQL("CREATE SCHEMA {}").format(ident[0]))
+                cur.execute(
+                    sql.SQL("GRANT USAGE, CREATE ON SCHEMA {} TO {}").format(*ident)
                 )
-            )
     os.environ.update(PGUSER=role, PGPASSWORD=password)
+
+
+def rename_database(new):
+    """Rename the lab database (after Volume 1's replay) and point PGDATABASE at it."""
+    import psycopg2
+    from psycopg2 import sql
+
+    conn = psycopg2.connect(dbname="postgres")
+    conn.autocommit = True
+    with conn.cursor() as cur:
+        cur.execute(
+            sql.SQL("ALTER DATABASE {} RENAME TO {}").format(
+                sql.Identifier(PG_DB), sql.Identifier(new)
+            )
+        )
+    conn.close()
+    os.environ["PGDATABASE"] = new
+    return new
 
 
 JDBC = dict(
@@ -509,14 +542,17 @@ def replay(book, upto, work: Path):
 
 
 # ---------------------------------------------------------------------- notebook display
-def _install_display():
+def _install_display(book=None):
     try:
         ip = get_ipython()  # noqa: F821
     except NameError:
         return
     if ip is None:
         return
-    from .sqlmagic import register
+    if book == "data-engineering":
+        from .df2 import register  # SQL runs through psql as the learner role
+    else:
+        from .sqlmagic import register
 
     register(ip)
     plain = ip.display_formatter.formatters["text/plain"]
@@ -574,17 +610,35 @@ def setup_lab(book, chapter):
     _say("Spark is ready, with the PostgreSQL JDBC driver 42.7.4")
     for need in cfg["needs"]:
         replay(need, 10**6, work)
-    if cfg.get("role_prefix"):
+    if book == "data-engineering":
+        from . import df2
+
+        db = rename_database(cfg["database"])  # Volume 1 code connects to 'sct' by name
+        provision_role("de_", df2.schemas_for(chapter), db, owned=False)
+        if chapter > 1:
+            _say(
+                f"Replaying Volume 2 chapters before Chapter {chapter}, with checks ..."
+            )
+        jar = Path(os.environ.get("DFLAB_CACHE", Path.home() / ".cache" / "dflab"))
+        df2.prepare(
+            work,
+            chapter,
+            _pg_bindir(),
+            jar / f"postgresql-{JDBC['version']}.jar",
+            work / ".replay-data-engineering.log",
+        )
+    elif cfg.get("role_prefix"):
         provision_role(cfg["role_prefix"], cfg["schemas"])
     addons = REPO / book / "addons"
     if addons.is_dir():
         (work / "addons").symlink_to(addons, target_is_directory=True)
-    replay(book, chapter, work)
+    if book != "data-engineering":
+        replay(book, chapter, work)
     os.chdir(work)
     for p in (KIT / "lab", KIT):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
-    _install_display()
+    _install_display(book)
     _say(
         f"Ready for Chapter {chapter} ({time.time() - t0:.0f} s; timings vary by machine)"
     )

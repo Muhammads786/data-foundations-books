@@ -18,6 +18,15 @@ BOOKS = [
         "Code as printed in review edition v0.2.1.",
     ),
     (
+        "data-engineering",
+        "Volume 2: Data Engineering",
+        "Pipelines you can trust: freshness and completeness, safe and repeatable loads, "
+        "incremental pulls and change data, files, clocks and changing shapes, bounded "
+        "repairs, orchestration, tests, monitoring, Spark performance, streams and a "
+        "capstone delivery. Starts from the end state of Volume 1. Code as printed in "
+        "review edition v0.9, with the v0.2 lab files.",
+    ),
+    (
         "data-science",
         "Volume 4: Data Science",
         "Data science as four lenses (domain, data, statistics, code) on the same company: "

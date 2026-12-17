@@ -1,0 +1,24 @@
+# Runtime candidates verified together on Linux CPython 3.12. Java and PostgreSQL are separate prerequisites.
+pyspark==4.0.1
+py4j==0.10.9.9
+pandas==2.2.3
+numpy==2.2.6
+pyarrow==19.0.1
+psycopg2-binary==2.9.10
+matplotlib==3.10.1
+pglast==7.25
+
+# Resolved runtime transitive dependencies (Linux CPython 3.12)
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6
+
+
+pytest==8.3.5

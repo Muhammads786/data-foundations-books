@@ -1,0 +1,7 @@
+business_date,producer_closed,producer_count,run_recorded,checks_passed,served_rows,expected
+2025-11-04,true,100,true,true,100,COMPLETE
+2025-11-05,true,96,false,false,0,MISSING_RUN
+2025-11-06,true,96,true,true,80,SHORT_BATCH
+2025-11-07,true,0,true,true,0,VERIFIED_EMPTY
+2025-11-08,false,0,true,true,0,AWAITING_SOURCE
+2025-11-09,true,35,true,false,35,CHECK_FAILED
