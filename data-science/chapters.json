@@ -1,0 +1,122 @@
+[
+ {
+  "notebook": "ch01.ipynb",
+  "title": "From the Classroom to SBT: Why Data Science Starts with Data and Analytics",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch02.ipynb",
+  "title": "The Domain Lens: From a Decision to a Data Science Question",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch03.ipynb",
+  "title": "The Data Lens: You Already Own Half of Data Science",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch04.ipynb",
+  "title": "The Statistics Lens Without the Formulas",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch05.ipynb",
+  "title": "The Code Lens: Reproducible Data Science",
+  "code_cells": 6
+ },
+ {
+  "notebook": "ch06.ipynb",
+  "title": "Point-in-Time Feature Tables",
+  "code_cells": 6
+ },
+ {
+  "notebook": "ch07.ipynb",
+  "title": "Leakage: The Bug That Makes Models Look Brilliant",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch08.ipynb",
+  "title": "Splits and Baselines Before Models",
+  "code_cells": 6
+ },
+ {
+  "notebook": "ch09.ipynb",
+  "title": "Your First Model: Logistic Regression as Weighted Evidence",
+  "code_cells": 5
+ },
+ {
+  "notebook": "ch10.ipynb",
+  "title": "Evaluating a Classifier the Way the Business Pays for It",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch11.ipynb",
+  "title": "Trees, Boosting, and When Complexity Pays",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch12.ipynb",
+  "title": "Regression: Predicting How Much",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch13.ipynb",
+  "title": "Forecasting Demand: Beyond the Planning Baseline",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch14.ipynb",
+  "title": "Forecasting with Features, Intervals, and Hierarchy",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch15.ipynb",
+  "title": "Anomaly Detection: Data Fault or Real Incident?",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch16.ipynb",
+  "title": "Text Basics with Customer Reviews",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch17.ipynb",
+  "title": "Prediction Is Not Causation",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch18.ipynb",
+  "title": "Designing an A/B Test",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch19.ipynb",
+  "title": "Analysing an Experiment",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch20.ipynb",
+  "title": "When You Cannot Randomise: Difference-in-Differences Done Properly",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch21.ipynb",
+  "title": "Interpretability, Fairness, and Privacy",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch22.ipynb",
+  "title": "Scale: The Same Pipeline on the Large Dataset",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch23.ipynb",
+  "title": "Deployment and Monitoring",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch24.ipynb",
+  "title": "Capstone: The Win-Back Programme, from Question to Monitoring",
+  "code_cells": 8
+ }
+]

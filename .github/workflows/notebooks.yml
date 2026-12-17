@@ -1,0 +1,72 @@
+name: notebooks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      notebooks: ${{ steps.ls.outputs.notebooks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ls
+        run: echo "notebooks=$(ls */ch*.ipynb | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+      # Fetch the PostgreSQL JDBC driver once (checksum-checked) and hand it to every job,
+      # so dozens of parallel jobs do not each ask Maven Central for it.
+      - name: Fetch the PostgreSQL JDBC driver
+        run: |
+          mkdir -p jdbc
+          for url in \
+            https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar \
+            https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar
+          do
+            curl -fsSL --retry 5 -o jdbc/postgresql-42.7.4.jar "$url" && break
+          done
+          echo "188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e  jdbc/postgresql-42.7.4.jar" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jdbc
+          path: jdbc/
+
+  run:
+    # One job per notebook, as in Colab: each builds its own lab database from scratch.
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        notebook: ${{ fromJson(needs.list.outputs.notebooks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: PostgreSQL server binaries
+        # The runner image already ships PostgreSQL; install it only if it is missing.
+        run: |
+          if ! ls /usr/lib/postgresql/*/bin/initdb; then
+            sudo apt-get -qq update || true
+            sudo apt-get -y -qq install postgresql
+          fi
+          sudo systemctl stop postgresql || true
+      - uses: actions/download-artifact@v4
+        with:
+          name: jdbc
+          path: ~/.cache/dflab
+      - name: Python packages
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install pytest==9.2.0 nbmake==1.5.5
+      - name: Execute ${{ matrix.notebook }}
+        env:
+          SPARK_DRIVER_MEMORY: 4g
+        run: pytest --nbmake --nbmake-timeout=5400 "${{ matrix.notebook }}"

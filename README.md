@@ -1,1 +1,119 @@
-# data-foundations-books
+# Data Foundations: code labs
+
+[![notebooks](https://github.com/Muhammads786/data-foundations-books/actions/workflows/notebooks.yml/badge.svg)](https://github.com/Muhammads786/data-foundations-books/actions/workflows/notebooks.yml)
+
+Runnable notebooks for the **Data Foundations** book series by Muhammad Salah-ud-Din, published by Alghani Innotech. The series builds the foundation people need for a data career: what data really is, how it moves through its lifecycle, and how to tell whether a number can be trusted. Every book uses the same fictional company, *Southern Bless Traders* (SBT), and the same lab: a PostgreSQL database and PySpark, filled from a seeded generator so your numbers match the book.
+
+Each chapter of each book has one notebook. More volumes of the series join this repository as they are published. Open it in Google Colab with the badge, or run it locally.
+
+**Run the cells of a notebook in order, top to bottom.** Later cells use variables and random numbers from earlier ones. Every output printed in the books came from running this code; timings vary by machine.
+
+## Books
+
+### Volume 1: Data & Information Analytics
+
+The foundation volume: what data really is, its lifecycle, modelling, data quality, governance and analytics, with every lab solved in PostgreSQL SQL and PySpark. Code as printed in review edition v0.2.1. 31 notebooks in [`data-information-analytics/`](data-information-analytics/).
+
+| Chapter | Notebook | Colab |
+|---|---|---|
+| 1 · Why Foundations Matter | [ch01.ipynb](data-information-analytics/ch01.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch01.ipynb) |
+| 2 · Data, Information, and Knowledge | [ch02.ipynb](data-information-analytics/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch02.ipynb) |
+| 3 · Forms and Types of Data | [ch03.ipynb](data-information-analytics/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch03.ipynb) |
+| 4 · Entities, Records, and Keys | [ch04.ipynb](data-information-analytics/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch04.ipynb) |
+| 5 · Metadata: Data About Data | [ch05.ipynb](data-information-analytics/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch05.ipynb) |
+| 6 · Time in Data | [ch06.ipynb](data-information-analytics/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch06.ipynb) |
+| 7 · Where Data Comes From | [ch07.ipynb](data-information-analytics/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch07.ipynb) |
+| 8 · Capture and Ingestion | [ch08.ipynb](data-information-analytics/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch08.ipynb) |
+| 9 · Storage | [ch09.ipynb](data-information-analytics/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch09.ipynb) |
+| 10 · Processing and Transformation | [ch10.ipynb](data-information-analytics/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch10.ipynb) |
+| 11 · Serving and Consumption | [ch11.ipynb](data-information-analytics/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch11.ipynb) |
+| 12 · Retention, Archival, and Deletion | [ch12.ipynb](data-information-analytics/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch12.ipynb) |
+| 13 · The Relational Model and Normalisation | [ch13.ipynb](data-information-analytics/ch13.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch13.ipynb) |
+| 14 · SQL Thinking: Working in Sets | [ch14.ipynb](data-information-analytics/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch14.ipynb) |
+| 15 · Advanced Querying: CTEs and Window Functions | [ch15.ipynb](data-information-analytics/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch15.ipynb) |
+| 16 · Dimensional Modelling | [ch16.ipynb](data-information-analytics/ch16.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch16.ipynb) |
+| 17 · History and Change | [ch17.ipynb](data-information-analytics/ch17.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch17.ipynb) |
+| 18 · Data Quality Dimensions | [ch18.ipynb](data-information-analytics/ch18.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch18.ipynb) |
+| 19 · Profiling | [ch19.ipynb](data-information-analytics/ch19.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch19.ipynb) |
+| 20 · Common Data Problems and Fixes | [ch20.ipynb](data-information-analytics/ch20.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch20.ipynb) |
+| 21 · Data Quality Rules and Monitoring | [ch21.ipynb](data-information-analytics/ch21.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch21.ipynb) |
+| 22 · Governance Basics | [ch22.ipynb](data-information-analytics/ch22.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch22.ipynb) |
+| 23 · The Analytics Spectrum | [ch23.ipynb](data-information-analytics/ch23.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch23.ipynb) |
+| 24 · Metrics and KPIs | [ch24.ipynb](data-information-analytics/ch24.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch24.ipynb) |
+| 25 · Descriptive Statistics for Data People | [ch25.ipynb](data-information-analytics/ch25.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch25.ipynb) |
+| 26 · Aggregation Traps | [ch26.ipynb](data-information-analytics/ch26.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch26.ipynb) |
+| 27 · Core Analysis Patterns | [ch27.ipynb](data-information-analytics/ch27.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch27.ipynb) |
+| 28 · Visualisation and Storytelling | [ch28.ipynb](data-information-analytics/ch28.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch28.ipynb) |
+| 29 · The Analytics Workflow | [ch29.ipynb](data-information-analytics/ch29.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch29.ipynb) |
+| 30 · Capstone Project | [ch30.ipynb](data-information-analytics/ch30.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch30.ipynb) |
+| 31 · Choosing Your Path | [ch31.ipynb](data-information-analytics/ch31.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-information-analytics/ch31.ipynb) |
+
+### Volume 4: Data Science
+
+Data science as four lenses (domain, data, statistics, code) on the same company: honest prediction, forecasting, anomalies, text, experiments and causal questions, and production. Starts from the end state of Volume 1. Code as printed in Chapters 1–12 v0.9 and Chapters 13–24 draft r3. 24 notebooks in [`data-science/`](data-science/).
+
+| Chapter | Notebook | Colab |
+|---|---|---|
+| 1 · From the Classroom to SBT: Why Data Science Starts with Data and Analytics | [ch01.ipynb](data-science/ch01.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch01.ipynb) |
+| 2 · The Domain Lens: From a Decision to a Data Science Question | [ch02.ipynb](data-science/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch02.ipynb) |
+| 3 · The Data Lens: You Already Own Half of Data Science | [ch03.ipynb](data-science/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch03.ipynb) |
+| 4 · The Statistics Lens Without the Formulas | [ch04.ipynb](data-science/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch04.ipynb) |
+| 5 · The Code Lens: Reproducible Data Science | [ch05.ipynb](data-science/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch05.ipynb) |
+| 6 · Point-in-Time Feature Tables | [ch06.ipynb](data-science/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch06.ipynb) |
+| 7 · Leakage: The Bug That Makes Models Look Brilliant | [ch07.ipynb](data-science/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch07.ipynb) |
+| 8 · Splits and Baselines Before Models | [ch08.ipynb](data-science/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch08.ipynb) |
+| 9 · Your First Model: Logistic Regression as Weighted Evidence | [ch09.ipynb](data-science/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch09.ipynb) |
+| 10 · Evaluating a Classifier the Way the Business Pays for It | [ch10.ipynb](data-science/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch10.ipynb) |
+| 11 · Trees, Boosting, and When Complexity Pays | [ch11.ipynb](data-science/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch11.ipynb) |
+| 12 · Regression: Predicting How Much | [ch12.ipynb](data-science/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch12.ipynb) |
+| 13 · Forecasting Demand: Beyond the Planning Baseline | [ch13.ipynb](data-science/ch13.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch13.ipynb) |
+| 14 · Forecasting with Features, Intervals, and Hierarchy | [ch14.ipynb](data-science/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch14.ipynb) |
+| 15 · Anomaly Detection: Data Fault or Real Incident? | [ch15.ipynb](data-science/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch15.ipynb) |
+| 16 · Text Basics with Customer Reviews | [ch16.ipynb](data-science/ch16.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch16.ipynb) |
+| 17 · Prediction Is Not Causation | [ch17.ipynb](data-science/ch17.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch17.ipynb) |
+| 18 · Designing an A/B Test | [ch18.ipynb](data-science/ch18.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch18.ipynb) |
+| 19 · Analysing an Experiment | [ch19.ipynb](data-science/ch19.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch19.ipynb) |
+| 20 · When You Cannot Randomise: Difference-in-Differences Done Properly | [ch20.ipynb](data-science/ch20.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch20.ipynb) |
+| 21 · Interpretability, Fairness, and Privacy | [ch21.ipynb](data-science/ch21.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch21.ipynb) |
+| 22 · Scale: The Same Pipeline on the Large Dataset | [ch22.ipynb](data-science/ch22.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch22.ipynb) |
+| 23 · Deployment and Monitoring | [ch23.ipynb](data-science/ch23.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch23.ipynb) |
+| 24 · Capstone: The Win-Back Programme, from Question to Monitoring | [ch24.ipynb](data-science/ch24.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch24.ipynb) |
+
+## How the notebooks work
+
+- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volume 4 notebooks first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
+- **Every other code cell is exactly the code printed in the book**, under the heading it is printed under. SQL cells start with `%%sql`, which runs them in PostgreSQL and prints the first 15 rows, as the book does.
+- **Saved outputs match the book.** The notebooks are saved executed, and every output was compared with the book's verified lab run. Lines that report a timing vary by machine.
+- **Network use.** This is the one difference from a fully offline notebook: the setup cell needs the internet to install packages (pip, and apt in Colab), to fetch this repository in Colab, and Spark downloads the PostgreSQL JDBC driver (42.7.4) from Maven Central. All data is generated inside the notebook; nothing else is downloaded.
+- `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
+
+## Running in Google Colab
+
+Click a badge, then *Runtime → Run all* (or run the cells one by one from the top). Use a CPU runtime. If the setup cell says it restarted the runtime to load pinned packages, run the notebook again from the top.
+
+## Running locally
+
+You need Python 3.12, Java 17 and the PostgreSQL server programs (14 or later; `initdb` and `pg_ctl` on the `PATH` or under `/usr/lib/postgresql`). The notebooks start their own private database on 127.0.0.1; they never touch an existing one.
+
+```sh
+git clone https://github.com/Muhammads786/data-foundations-books.git
+cd data-foundations-books
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook
+```
+
+## Tested versions
+
+Python 3.12 · Java 17 · PostgreSQL 16 · PySpark 4.0.1 · pandas 2.2.3 · NumPy 2.2.6 · PyArrow 19.0.1 · psycopg2-binary 2.9.10 · Matplotlib 3.10.1 · scikit-learn 1.10.0 · SciPy 1.18.1 · statsmodels 0.15.0 · joblib 1.6.0 · PostgreSQL JDBC 42.7.4. The exact pins are in [`requirements.txt`](requirements.txt). The GitHub Actions workflow runs every notebook in a clean environment on every push and pull request.
+
+## Releases
+
+When a book edition is final, the repository is tagged `{book-folder}-v{edition}` (for example `data-information-analytics-v1.0`) on the commit that matches the published book, and the book's copyright page names that tag. After a tag, notebooks change only with a new tag and a matching book revision.
+
+## Licence
+
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
+
+Southern Bless Traders and all its people, stores and data are fictional.

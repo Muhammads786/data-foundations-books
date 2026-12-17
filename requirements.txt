@@ -1,0 +1,14 @@
+# Tested with Python 3.12 (Linux), Java 17 and PostgreSQL 16. Google Colab: the first cell of
+# every notebook installs these pins for you. Locally run:
+#   pip install -r requirements.txt
+pyspark==4.0.1
+pandas==2.2.3
+numpy==2.2.6
+pyarrow==19.0.1
+psycopg2-binary==2.9.10
+matplotlib==3.10.1
+scikit-learn==1.10.0
+scipy==1.18.1
+statsmodels==0.15.0
+joblib==1.6.0
+jupyter
