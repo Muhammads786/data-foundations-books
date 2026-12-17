@@ -1,0 +1,112 @@
+[
+ {
+  "notebook": "ch01.ipynb",
+  "title": "Your first shift: can we trust yesterday’s orders?",
+  "code_cells": 1
+ },
+ {
+  "notebook": "ch02.ipynb",
+  "title": "Build the whole pipeline in one sitting",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch03.ipynb",
+  "title": "Account for everything you pulled",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch04.ipynb",
+  "title": "Make a write safe to repeat",
+  "code_cells": 5
+ },
+ {
+  "notebook": "ch05.ipynb",
+  "title": "Decide which copy of an order counts",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch06.ipynb",
+  "title": "Pick up where yesterday’s pull stopped",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch07.ipynb",
+  "title": "Replay inserts, updates, and deletes",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch08.ipynb",
+  "title": "Keep the original when you load a file",
+  "code_cells": 1
+ },
+ {
+  "notebook": "ch09.ipynb",
+  "title": "Put mixed clocks on one timeline",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch10.ipynb",
+  "title": "Keep loading when the input changes shape",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch11.ipynb",
+  "title": "Repair a date range without touching the rest",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch12.ipynb",
+  "title": "Hand a trustworthy order feed to the warehouse",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch13.ipynb",
+  "title": "Check what the source promised",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch14.ipynb",
+  "title": "Run the steps in the right order",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch15.ipynb",
+  "title": "Catch bad data that looks right",
+  "code_cells": 0
+ },
+ {
+  "notebook": "ch16.ipynb",
+  "title": "Know what failed before the business calls",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch17.ipynb",
+  "title": "Find what slows a large batch",
+  "code_cells": 0
+ },
+ {
+  "notebook": "ch18.ipynb",
+  "title": "Lay out files for the queries people run",
+  "code_cells": 0
+ },
+ {
+  "notebook": "ch19.ipynb",
+  "title": "Replay a stream using files",
+  "code_cells": 0
+ },
+ {
+  "notebook": "ch20.ipynb",
+  "title": "Alert on a freezer problem without crying wolf",
+  "code_cells": 0
+ },
+ {
+  "notebook": "ch21.ipynb",
+  "title": "Restore a failed delivery and keep the evidence",
+  "code_cells": 1
+ },
+ {
+  "notebook": "ch22.ipynb",
+  "title": "Deliver SCT orders complete and on time",
+  "code_cells": 2
+ }
+]
