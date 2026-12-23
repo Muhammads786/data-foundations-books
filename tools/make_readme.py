@@ -27,6 +27,15 @@ BOOKS = [
         "review edition v0.9, with the v0.2 lab files.",
     ),
     (
+        "data-analytics-bi",
+        "Volume 3: Data Analytics & BI",
+        "From numbers to decisions: KPIs and their definitions, trends and seasonality, "
+        "comparisons, diagnostic bridges, anomaly triage, forecasting baselines, the BI "
+        "semantic model on the `dw` star and self-service governance with row-level "
+        "security. Starts from the end state of Volume 1. Code as printed in the "
+        "Chapters 1–15 working checkpoint of 23 Dec 2026.",
+    ),
+    (
         "data-science",
         "Volume 4: Data Science",
         "Data science as four lenses (domain, data, statistics, code) on the same company: "
