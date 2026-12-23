@@ -26,6 +26,7 @@ AUTHOR = "Muhammad Salah-ud-Din"
 
 BOOK_TITLES = {
     "data-information-analytics": "Data Foundations, Volume 1: Data & Information Analytics",
+    "data-analytics-bi": "Data Foundations, Volume 3: Data Analytics & BI",
     "data-science": "Data Foundations, Volume 4: Data Science",
 }
 CREDIT = (
@@ -50,6 +51,30 @@ def illustrative(chapter, idx, lang, code):
         return "an inline window clause, not a statement"
     if s.startswith("function(...)"):
         return "pseudo-code"
+    if chapter.startswith("ch11-diagnostic") and s.startswith(
+        "from pyspark.sql import functions as F\n\ndecember = orders"
+    ):
+        return "a shortened example of the Spark code in the lab below; `orders` is not defined"
+    if chapter.startswith("ch15-self-service") and "Practice database owner only" in s:
+        return (
+            "the practice database owner's step; the setup cell runs this same file "
+            "(`labs/ch15-setup.sql`) as the owner before the chapter starts"
+        )
+    return None
+
+
+def deferred(chapter, code):
+    """Queries printed before the listing that builds what they read (run after it)."""
+    s = code.strip()
+    return chapter.startswith("ch13-forecast") and s.startswith(
+        "SELECT month_start,\n       count(*) AS eligible_store_rows"
+    )
+
+
+def login_cell(chapter, lang, code):
+    """Volume 3 Chapter 15: the book runs this block in a fresh kernel as the S002 reader."""
+    if chapter.startswith("ch15-self-service") and "restricted S002 reader" in code:
+        return "df3_store_s002"
     return None
 
 
@@ -111,8 +136,18 @@ Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
     headings = [(h.start(), h[2]) for h in HEADING.finditer(text)]
     last_heading = None
     blocks = 0
-    for i, b in enumerate(BLOCK.finditer(text)):
+    found = list(BLOCK.finditer(text))
+    later = [b for b in found if deferred(src.name, b[2])]
+    order = [b for b in found if b not in later] + later
+    for i, b in enumerate(order):
         lang, body = b.groups()
+        if b in later:
+            cells.append(
+                md(
+                    "*Printed earlier in the chapter (before the listing that builds "
+                    "the view it reads); it runs here, after that listing.*"
+                )
+            )
         above = [h for pos, h in headings if pos < b.start()]
         heading = above[-1] if above else title
         if heading != last_heading:
@@ -126,6 +161,20 @@ Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
                 )
             )
             continue
+        reader = login_cell(src.name, lang, body)
+        if reader:
+            cells.append(
+                md(
+                    f"*Not printed in the book:* the book runs the next cell in a fresh "
+                    f"Python kernel logged in as `{reader}`. This cell switches the "
+                    f"notebook's login to that role instead."
+                )
+            )
+            cells.append(
+                code(
+                    f'from dflab.df3 import login\n\nlogin("{reader}")', ["dflab-setup"]
+                )
+            )
         cells.append(code(("%%sql\n" + body) if lang == "sql" else body))
         blocks += 1
     nb = {
