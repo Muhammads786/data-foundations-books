@@ -9,12 +9,16 @@ Meant for a managed Google Colab check of this repository (or any clean machine)
 
 Each notebook runs top to bottom in its own kernel, exactly as "Run all" would (its
 setup cell installs what it needs). The report lists, per notebook, the result, the
-time taken and every output line that contains PASS, then the Python, Java and
-PostgreSQL versions used. The executed notebooks are not saved.
+time taken and every output line that reports a check, then the commit, the Python,
+Java and PostgreSQL versions used and the start and end times (UTC). The executed
+notebooks and a full text log of every output are saved in colab-check-results/ and
+zipped as colab-check-results.zip, to keep as the run's evidence.
 """
 
+import datetime
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -23,7 +27,16 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-PASS = re.compile(r"PASS")
+PASS = re.compile(
+    r"PASS|FAIL|rows|orders|denied|round-trip|other stores|Connected as|Ready for"
+)
+OUT = Path("colab-check-results")
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime(
+        "%Y-%m-%d %H:%M:%S UTC"
+    )
 
 
 def run(path: Path):
@@ -40,14 +53,26 @@ def run(path: Path):
         status = "OK"
     except Exception as exc:
         status = f"FAILED ({type(exc).__name__})"
-    passes, errors = [], []
-    for cell in nb.cells:
+    secs = time.time() - t0
+    OUT.mkdir(exist_ok=True)
+    stem = f"{path.parent.name}-{path.stem}"
+    nbformat.write(nb, OUT / f"{stem}.executed.ipynb")
+    passes, errors, log = [], [], []
+    for i, cell in enumerate(nb.cells):
+        if cell.cell_type != "code":
+            continue
+        log.append(f"===== cell {i} =====\n{cell.source}\n----- output -----")
         for o in cell.get("outputs", []):
             if o.output_type == "stream":
+                log.append(o.text)
                 passes += [ln.strip() for ln in o.text.splitlines() if PASS.search(ln)]
+            elif o.output_type in ("execute_result", "display_data"):
+                log.append(o.get("data", {}).get("text/plain", ""))
             elif o.output_type == "error":
                 errors.append(f"{o.ename}: {o.evalue}"[:300])
-    return status, time.time() - t0, passes, errors
+                log.append(f"ERROR {o.ename}: {o.evalue}")
+    (OUT / f"{stem}.log").write_text("\n".join(log), encoding="utf-8")
+    return status, secs, passes, errors
 
 
 def version(cmd):
@@ -59,6 +84,8 @@ def version(cmd):
 
 
 def main(paths):
+    sha = version(["git", "rev-parse", "HEAD"])
+    print(f"Commit {sha}, started {now()}", flush=True)
     results = []
     for p in map(Path, paths):
         print(f"Running {p} ...", flush=True)
@@ -74,6 +101,9 @@ def main(paths):
         f"Python {platform.python_version()} | {version(['java', '-version'])} | "
         f"{version([str(pg[-1]), '--version']) if pg else 'PostgreSQL not found'}"
     )
+    print(f"Commit {sha}, finished {now()}")
+    shutil.make_archive("colab-check-results", "zip", OUT)
+    print(f"Executed notebooks and full logs: {OUT}/ (zipped: colab-check-results.zip)")
     ok = all(results)
     print(
         f"COLAB CHECK {'PASSED' if ok else 'FAILED'}: {sum(results)}/{len(results)} notebooks"

@@ -7,3 +7,5 @@ data/
 spark-warehouse/
 metastore_db/
 derby.log
+colab-check-results/
+colab-check-results.zip
