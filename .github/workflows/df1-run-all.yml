@@ -1,0 +1,13 @@
+name: Volume 1 - Data & Information Analytics - Run All
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-volume:
+    uses: ./.github/workflows/volume-run-all.yml
+    with:
+      volume: data-information-analytics

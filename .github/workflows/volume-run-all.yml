@@ -1,0 +1,141 @@
+name: Reusable volume notebook validation
+
+on:
+  workflow_call:
+    inputs:
+      volume:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          VOLUME: ${{ inputs.volume }}
+        run: python3 tools/volume_ci.py plan "$VOLUME" plan.json >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: volume-plan
+          path: plan.json
+          if-no-files-found: error
+      - name: Fetch checked JDBC driver
+        run: |
+          mkdir -p jdbc
+          for url in \
+            https://repo.maven.apache.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar \
+            https://maven-central.storage-download.googleapis.com/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar
+          do
+            curl -fsSL --retry 5 -o jdbc/postgresql-42.7.4.jar "$url" && break
+          done
+          echo "188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e  jdbc/postgresql-42.7.4.jar" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jdbc-volume
+          path: jdbc/
+          if-no-files-found: error
+
+  run:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJson(needs.list.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: mkdir -p evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: PostgreSQL and pinned Python dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          (
+            if ! ls /usr/lib/postgresql/*/bin/initdb; then
+              sudo apt-get -qq update
+              sudo apt-get -y -qq install postgresql
+            fi
+            sudo systemctl stop postgresql || true
+            python -m pip install -r requirements.txt
+            python -m pip freeze
+          ) 2>&1 | tee evidence/setup.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: jdbc-volume
+          path: ~/.cache/dflab
+      - name: Execute exact notebook
+        env:
+          NOTEBOOK: ${{ matrix.notebook }}
+          SPARK_DRIVER_MEMORY: 4g
+          MPLBACKEND: Agg
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/volume_ci.py run "$NOTEBOOK" evidence 2>&1 | tee evidence/runner.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chapter-${{ matrix.id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  consolidate:
+    needs: [list, run]
+    if: always() && needs.list.outputs.matrix != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: volume-plan
+          path: plan/
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: chapter-*
+          path: chapters/
+      - name: Consolidate even when chapters failed
+        shell: bash
+        run: |
+          mkdir -p evidence/chapters
+          if [ -d chapters ]; then cp -a chapters/. evidence/chapters/; fi
+          cp plan/plan.json evidence/plan.json
+          python3 tools/volume_ci.py collect evidence/plan.json evidence/chapters evidence
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f evidence/summary.txt ]; then
+            echo '### Hosted notebook replay' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+            cat evidence/summary.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.volume }}-consolidated-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14
