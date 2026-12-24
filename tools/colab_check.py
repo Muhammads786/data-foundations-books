@@ -78,7 +78,8 @@ def run(path: Path):
 def version(cmd):
     try:
         r = subprocess.run(cmd, capture_output=True, text=True)
-        return (r.stdout + r.stderr).strip().splitlines()[0]
+        lines = (r.stdout + r.stderr).strip().splitlines()
+        return [ln for ln in lines if not ln.startswith("Picked up")][0]
     except (OSError, IndexError):
         return "not found"
 
