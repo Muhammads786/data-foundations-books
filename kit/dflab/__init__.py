@@ -60,6 +60,11 @@ BOOKS = {
         # so the replay for Chapters 23-24 skips it (and the large dataset it needs).
         replay_skip={22},
     ),
+    # Volume 3's chapters run as the practice role df3_lab (see dflab/df3.py).
+    "data-analytics-bi": dict(
+        title="Data Analytics & BI",
+        needs=["data-information-analytics"],
+    ),
     # Volume 2's labs run through the author's Part runners (see dflab/df2.py).
     "data-engineering": dict(
         title="Data Engineering",
@@ -627,6 +632,10 @@ def setup_lab(book, chapter):
             jar / f"postgresql-{JDBC['version']}.jar",
             work / ".replay-data-engineering.log",
         )
+    elif book == "data-analytics-bi":
+        from . import df3
+
+        df3.prepare(work, chapter, PG_DB)
     elif cfg.get("role_prefix"):
         provision_role(cfg["role_prefix"], cfg["schemas"])
     addons = REPO / book / "addons"

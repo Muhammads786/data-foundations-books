@@ -1,0 +1,77 @@
+[
+ {
+  "notebook": "ch01.ipynb",
+  "title": "The Analyst's Job: From Vague Request to Question Card",
+  "code_cells": 6
+ },
+ {
+  "notebook": "ch02.ipynb",
+  "title": "Metrics in Practice: Trees, Guardrails, and the July 2025 Break",
+  "code_cells": 5
+ },
+ {
+  "notebook": "ch03.ipynb",
+  "title": "Gross vs Net Revenue: Returns, Cancellations, and Timing",
+  "code_cells": 5
+ },
+ {
+  "notebook": "ch04.ipynb",
+  "title": "Budgets, Targets, and Variance Analysis",
+  "code_cells": 5
+ },
+ {
+  "notebook": "ch05.ipynb",
+  "title": "Time Intelligence: Australian Financial Years, Holidays, and Clocks",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch06.ipynb",
+  "title": "Ranking, Top-N, and Pareto Concentration",
+  "code_cells": 5
+ },
+ {
+  "notebook": "ch07.ipynb",
+  "title": "Cohorts, Retention, and Lifecycle Analysis",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch08.ipynb",
+  "title": "Funnels and Session Journeys from `web_events`",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch09.ipynb",
+  "title": "Basket Analysis and Product Affinity",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch10.ipynb",
+  "title": "Segmentation and Cross-Channel Comparison",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch11.ipynb",
+  "title": "Diagnostic Analysis: Why Did the KPI Move?",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch12.ipynb",
+  "title": "Root-Cause Investigation: From Anomaly to Evidence",
+  "code_cells": 4
+ },
+ {
+  "notebook": "ch13.ipynb",
+  "title": "Simple Forecasting Baselines for Planning",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch14.ipynb",
+  "title": "The BI Semantic Model on the `dw` Star",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch15.ipynb",
+  "title": "Self-Service Governance: Row-Level Security, Certified Datasets, and Excel",
+  "code_cells": 2
+ }
+]

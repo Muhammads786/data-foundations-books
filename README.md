@@ -77,6 +77,28 @@ Pipelines you can trust: freshness and completeness, safe and repeatable loads, 
 | 21 · Restore a failed delivery and keep the evidence | [ch21.ipynb](data-engineering/ch21.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch21.ipynb) |
 | 22 · Deliver SCT orders complete and on time | [ch22.ipynb](data-engineering/ch22.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-engineering/ch22.ipynb) |
 
+### Volume 3: Data Analytics & BI
+
+From numbers to decisions: KPIs and their definitions, trends and seasonality, comparisons, diagnostic bridges, anomaly triage, forecasting baselines, the BI semantic model on the `dw` star and self-service governance with row-level security. Starts from the end state of Volume 1. Code as printed in the Chapters 1–15 working checkpoint of 23 Dec 2026. 15 notebooks in [`data-analytics-bi/`](data-analytics-bi/).
+
+| Chapter | Notebook | Colab |
+|---|---|---|
+| 1 · The Analyst's Job: From Vague Request to Question Card | [ch01.ipynb](data-analytics-bi/ch01.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch01.ipynb) |
+| 2 · Metrics in Practice: Trees, Guardrails, and the July 2025 Break | [ch02.ipynb](data-analytics-bi/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch02.ipynb) |
+| 3 · Gross vs Net Revenue: Returns, Cancellations, and Timing | [ch03.ipynb](data-analytics-bi/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch03.ipynb) |
+| 4 · Budgets, Targets, and Variance Analysis | [ch04.ipynb](data-analytics-bi/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch04.ipynb) |
+| 5 · Time Intelligence: Australian Financial Years, Holidays, and Clocks | [ch05.ipynb](data-analytics-bi/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch05.ipynb) |
+| 6 · Ranking, Top-N, and Pareto Concentration | [ch06.ipynb](data-analytics-bi/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch06.ipynb) |
+| 7 · Cohorts, Retention, and Lifecycle Analysis | [ch07.ipynb](data-analytics-bi/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch07.ipynb) |
+| 8 · Funnels and Session Journeys from `web_events` | [ch08.ipynb](data-analytics-bi/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch08.ipynb) |
+| 9 · Basket Analysis and Product Affinity | [ch09.ipynb](data-analytics-bi/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch09.ipynb) |
+| 10 · Segmentation and Cross-Channel Comparison | [ch10.ipynb](data-analytics-bi/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch10.ipynb) |
+| 11 · Diagnostic Analysis: Why Did the KPI Move? | [ch11.ipynb](data-analytics-bi/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch11.ipynb) |
+| 12 · Root-Cause Investigation: From Anomaly to Evidence | [ch12.ipynb](data-analytics-bi/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch12.ipynb) |
+| 13 · Simple Forecasting Baselines for Planning | [ch13.ipynb](data-analytics-bi/ch13.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch13.ipynb) |
+| 14 · The BI Semantic Model on the `dw` Star | [ch14.ipynb](data-analytics-bi/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch14.ipynb) |
+| 15 · Self-Service Governance: Row-Level Security, Certified Datasets, and Excel | [ch15.ipynb](data-analytics-bi/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-analytics-bi/ch15.ipynb) |
+
 ### Volume 4: Data Science
 
 Data science as four lenses (domain, data, statistics, code) on the same company: honest prediction, forecasting, anomalies, text, experiments and causal questions, and production. Starts from the end state of Volume 1. Code as printed in Chapters 1–12 v0.9 and Chapters 13–24 draft r3. 24 notebooks in [`data-science/`](data-science/).
@@ -110,11 +132,12 @@ Data science as four lenses (domain, data, statistics, code) on the same company
 
 ## How the notebooks work
 
-- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volume 2 and Volume 4 notebooks first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
+- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volumes 2, 3 and 4 first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
 - **Every other code cell is exactly the code printed in the book**, under the heading it is printed under. SQL cells start with `%%sql`, which runs them in PostgreSQL and prints the first 15 rows, as the book does.
 - **Saved outputs match the book.** The notebooks are saved executed, and every output was compared with the book's verified lab run. Lines that report a timing vary by machine.
 - **Network use.** This is the one difference from a fully offline notebook: the setup cell needs the internet to install packages (pip, and apt in Colab), to fetch this repository in Colab, and Spark downloads the PostgreSQL JDBC driver (42.7.4) from Maven Central. All data is generated inside the notebook; nothing else is downloaded.
 - **Volume 2 (Data Engineering) runs its labs through the author's Part runners.** Its lab files are in `data-engineering/labs/part1` to `part4`, exactly as released with the book (check them with `sha256sum -c SHA256SUMS` inside each Part folder). Its setup cell also creates the restricted learner role and the `lab` and `session` objects the book uses, and replays the earlier Volume 2 chapters with their checks. The next cell is the chapter's cell from the book's Part notebook (`lab.run(N)`, which runs the lab file and the author's checks and prints `PASS`). Printed SQL listings run with `psql` as the learner role, like `lab.query`, and print every result. The book's own Part notebooks need the foundation archives listed in its Appendix A; these chapter notebooks do not.
+- **Volume 3 (Data Analytics & BI) runs as its practice role.** Its setup cell also loads the book's add-on (`data-analytics-bi/addons/df3`, DF3-ADDON 1.0.1: the store monthly targets in `bi_ref`), creates the practice role `df3_lab` that the book's code runs as, and for Chapters 14 and 15 runs the owner setup files from `data-analytics-bi/labs/`. The chapter labs the book points to (`ch11.py` to `ch15.sql`) are in that folder too. Chapter 15 switches to the restricted `df3_store_s002` login in a marked cell, where the book uses a fresh Python kernel.
 - `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
 
 ## Running in Google Colab
@@ -143,7 +166,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`, and Volume 2's lab files in `data-engineering/labs/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` and `data-analytics-bi/addons/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.

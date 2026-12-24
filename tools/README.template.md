@@ -13,11 +13,12 @@ Each chapter of each book has one notebook. More volumes of the series join this
 {{BOOKS}}
 ## How the notebooks work
 
-- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volume 2 and Volume 4 notebooks first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
+- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volumes 2, 3 and 4 first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
 - **Every other code cell is exactly the code printed in the book**, under the heading it is printed under. SQL cells start with `%%sql`, which runs them in PostgreSQL and prints the first 15 rows, as the book does.
 - **Saved outputs match the book.** The notebooks are saved executed, and every output was compared with the book's verified lab run. Lines that report a timing vary by machine.
 - **Network use.** This is the one difference from a fully offline notebook: the setup cell needs the internet to install packages (pip, and apt in Colab), to fetch this repository in Colab, and Spark downloads the PostgreSQL JDBC driver (42.7.4) from Maven Central. All data is generated inside the notebook; nothing else is downloaded.
 - **Volume 2 (Data Engineering) runs its labs through the author's Part runners.** Its lab files are in `data-engineering/labs/part1` to `part4`, exactly as released with the book (check them with `sha256sum -c SHA256SUMS` inside each Part folder). Its setup cell also creates the restricted learner role and the `lab` and `session` objects the book uses, and replays the earlier Volume 2 chapters with their checks. The next cell is the chapter's cell from the book's Part notebook (`lab.run(N)`, which runs the lab file and the author's checks and prints `PASS`). Printed SQL listings run with `psql` as the learner role, like `lab.query`, and print every result. The book's own Part notebooks need the foundation archives listed in its Appendix A; these chapter notebooks do not.
+- **Volume 3 (Data Analytics & BI) runs as its practice role.** Its setup cell also loads the book's add-on (`data-analytics-bi/addons/df3`, DF3-ADDON 1.0.1: the store monthly targets in `bi_ref`), creates the practice role `df3_lab` that the book's code runs as, and for Chapters 14 and 15 runs the owner setup files from `data-analytics-bi/labs/`. The chapter labs the book points to (`ch11.py` to `ch15.sql`) are in that folder too. Chapter 15 switches to the restricted `df3_store_s002` login in a marked cell, where the book uses a fresh Python kernel.
 - `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
 
 ## Running in Google Colab
@@ -46,7 +47,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`, and Volume 2's lab files in `data-engineering/labs/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` and `data-analytics-bi/addons/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.
