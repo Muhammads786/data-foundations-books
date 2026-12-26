@@ -67,7 +67,7 @@
  {
   "notebook": "ch14.ipynb",
   "title": "Prediction Is Not Causation",
-  "code_cells": 12
+  "code_cells": 13
  },
  {
   "notebook": "ch15.ipynb",
@@ -77,7 +77,7 @@
  {
   "notebook": "ch16.ipynb",
   "title": "Analysing an Experiment",
-  "code_cells": 12
+  "code_cells": 13
  },
  {
   "notebook": "ch17.ipynb",
