@@ -58,7 +58,7 @@ BOOKS = [
         "Models a business can trust: point-in-time features, leakage, baselines, "
         "classification, tuning, regression, segments, forecasts, anomalies, text, "
         "experiments and causal questions, then scale, release and monitoring. Starts from "
-        "the end state of Volume 4A. Code as printed in review edition 1.1. "
+        "the end state of Volume 4A. Code as printed in review edition 1.2. "
         "`answers.ipynb` holds the code of the worked answers.",
     ),
 ]
