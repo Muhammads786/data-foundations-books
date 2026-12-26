@@ -34,6 +34,22 @@ KIT = Path(__file__).resolve().parents[1]
 REPO = KIT.parent
 DATASET = dict(dataset_version="1.1.0", seed=2026, size="small")
 
+# The schemas the data science volumes (4, 4A and 4B) write to as the ds_ role.
+DS_SCHEMAS = [
+    "ds_core",
+    "ds_stats",
+    "ds_ops",
+    "ds_features",
+    "ds_models",
+    "ds_forecast",
+    "ds_anomaly",
+    "ds_text",
+    "ds_causal",
+    "ds_experiment",
+    "ds_addon",
+    "ds_capstone",
+]
+
 # Books, in series order. "needs" lists the books whose end state a book starts from.
 BOOKS = {
     "data-information-analytics": dict(title="Data & Information Analytics", needs=[]),
@@ -41,24 +57,31 @@ BOOKS = {
         title="Data Science",
         needs=["data-information-analytics"],
         role_prefix="ds_",
-        schemas=[
-            "ds_core",
-            "ds_stats",
-            "ds_ops",
-            "ds_features",
-            "ds_models",
-            "ds_forecast",
-            "ds_anomaly",
-            "ds_text",
-            "ds_causal",
-            "ds_experiment",
-            "ds_addon",
-            "ds_capstone",
-        ],
-        large_for=22,  # Chapter 22 reads the seed-2026 large dataset
+        schemas=DS_SCHEMAS,
+        large_for={22},  # Chapter 22 reads the seed-2026 large dataset
         # Chapter 22 only writes Parquet files under scale_out/ that no later chapter reads,
         # so the replay for Chapters 23-24 skips it (and the large dataset it needs).
         replay_skip={22},
+    ),
+    # Volume 4 was split in two books: 4A (foundations and craft) and 4B (applied).
+    "data-science-foundations": dict(
+        title="Data Science: Foundations and Craft",
+        needs=["data-information-analytics"],
+        role_prefix="ds_",
+        schemas=DS_SCHEMAS,
+    ),
+    "data-science-applied": dict(
+        title="Data Science: Applied",
+        needs=["data-information-analytics"],
+        # Replayed as the ds_ role, after the role exists: 4B starts where 4A ends.
+        track_needs=["data-science-foundations"],
+        role_prefix="ds_",
+        schemas=DS_SCHEMAS,
+        chapters=21,
+        # Chapter 19 and the answers to its exercises read the large dataset. Chapter 19
+        # writes only Parquet files that no later chapter reads, so other replays skip it.
+        large_for={19, 22},
+        replay_skip={19},
     ),
     # Volume 3's chapters run as the practice role df3_lab (see dflab/df3.py).
     "data-analytics-bi": dict(
@@ -328,7 +351,7 @@ def build_dataset(work: Path, large=False):
     )
     if large:
         _say(
-            "Generating the seed-2026 large dataset for Chapter 22 (a few minutes) ..."
+            "Generating the seed-2026 large dataset for this notebook (a few minutes) ..."
         )
         _run([sys.executable, gen, "--size", "large", "--seed", "2026", "--out", data])
 
@@ -516,6 +539,8 @@ def chapter_number(path):
 def replay(book, upto, work: Path):
     """Run the code of chapters before ``upto`` of ``book`` in a separate Python process."""
     skip = BOOKS[book].get("replay_skip", set())
+    if upto in BOOKS[book].get("large_for", set()):
+        skip = set()  # this notebook has the large dataset and reads what they wrote
     todo = [
         nb
         for nb in notebooks(book)
@@ -582,11 +607,18 @@ def _install_display(book=None):
 
 # ---------------------------------------------------------------------- entry point
 def setup_lab(book, chapter):
-    """Prepare the lab for ``book`` (a repo folder) at the start of chapter ``chapter``."""
+    """Prepare the lab for ``book`` (a repo folder) at the start of chapter ``chapter``.
+
+    ``chapter`` is a chapter number, or "answers" for the notebook that runs after the
+    book's last chapter.
+    """
     t0 = time.time()
     if book not in BOOKS:
         raise ValueError(f"Unknown book {book!r}; expected one of {sorted(BOOKS)}")
     cfg = BOOKS[book]
+    label = f"Chapter {chapter}"
+    if chapter == "answers":
+        chapter, label = cfg["chapters"] + 1, "the answers"
     os.environ["TZ"] = "UTC"
     time.tzset()
     os.environ.setdefault("PGOPTIONS", "-c timezone=UTC")
@@ -600,7 +632,7 @@ def setup_lab(book, chapter):
     _say(
         f"PostgreSQL {_server_version()} running on 127.0.0.1:{port}, database '{PG_DB}'"
     )
-    build_dataset(work, large=cfg.get("large_for") == chapter)
+    build_dataset(work, large=chapter in cfg.get("large_for", set()))
     _say("Loaded the SCT dataset 1.1.0 (seed 2026, small) into schema raw")
     conf = work / ".spark-conf"  # quiet Spark: no console progress bars in the notebook
     conf.mkdir()
@@ -641,6 +673,8 @@ def setup_lab(book, chapter):
     addons = REPO / book / "addons"
     if addons.is_dir():
         (work / "addons").symlink_to(addons, target_is_directory=True)
+    for need in cfg.get("track_needs", []):
+        replay(need, 10**6, work)
     if book != "data-engineering":
         replay(book, chapter, work)
     os.chdir(work)
@@ -649,7 +683,7 @@ def setup_lab(book, chapter):
             sys.path.insert(0, str(p))
     _install_display(book)
     _say(
-        f"Ready for Chapter {chapter} ({time.time() - t0:.0f} s; timings vary by machine)"
+        f"Ready for {label} ({time.time() - t0:.0f} s; timings vary by machine)"
     )
     return work
 

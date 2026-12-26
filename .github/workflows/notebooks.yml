@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: ls
-        run: echo "notebooks=$(ls */ch*.ipynb | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+        run: echo "notebooks=$(ls */ch*.ipynb */answers.ipynb | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
       # Fetch the PostgreSQL JDBC driver once (checksum-checked) and hand it to every job,
       # so dozens of parallel jobs do not each ask Maven Central for it.
       - name: Fetch the PostgreSQL JDBC driver
@@ -69,4 +69,11 @@ jobs:
       - name: Execute ${{ matrix.notebook }}
         env:
           SPARK_DRIVER_MEMORY: 4g
-        run: pytest --nbmake --nbmake-timeout=5400 "${{ matrix.notebook }}"
+        # Volumes 4A and 4B: run, and compare every result with the saved one as well.
+        run: |
+          case "${{ matrix.notebook }}" in
+            data-science-foundations/*|data-science-applied/*)
+              python tools/run_notebooks.py --check "${{ matrix.notebook }}" ;;
+            *)
+              pytest --nbmake --nbmake-timeout=5400 "${{ matrix.notebook }}" ;;
+          esac

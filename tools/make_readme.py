@@ -41,7 +41,25 @@ BOOKS = [
         "Data science as four lenses (domain, data, statistics, code) on the same company: "
         "honest prediction, forecasting, anomalies, text, experiments and causal questions, "
         "and production. Starts from the end state of Volume 1. Code as printed in Chapters "
-        "1–12 v0.9 and Chapters 13–24 draft r3.",
+        "1–12 v0.9 and Chapters 13–24 draft r3. **This is the earlier single-book version. "
+        "Volume 4 is now two books, 4A and 4B below; use those with the current editions.**",
+    ),
+    (
+        "data-science-foundations",
+        "Volume 4A: Data Science: Foundations and Craft",
+        "The four fields that data science stands on, with almost no models: the business "
+        "question and the cost of being wrong, meeting a new dataset, applied statistics, "
+        "and code that others can rerun. Starts from the end state of Volume 1. Code as "
+        "printed in review edition 3.3.",
+    ),
+    (
+        "data-science-applied",
+        "Volume 4B: Data Science: Applied",
+        "Models a business can trust: point-in-time features, leakage, baselines, "
+        "classification, tuning, regression, segments, forecasts, anomalies, text, "
+        "experiments and causal questions, then scale, release and monitoring. Starts from "
+        "the end state of Volume 4A. Code as printed in review edition 1.2. "
+        "`answers.ipynb` holds the code of the worked answers.",
     ),
 ]
 
@@ -50,10 +68,10 @@ def table(folder):
     rows = json.loads((ROOT / folder / "chapters.json").read_text(encoding="utf-8"))
     out = ["| Chapter | Notebook | Colab |", "|---|---|---|"]
     for r in rows:
-        n = int(r["notebook"][2:4])
         nb = r["notebook"]
+        n = "" if nb == "answers.ipynb" else f"{int(nb[2:4])} · "
         out.append(
-            f"| {n} · {r['title']} | [{nb}]({folder}/{nb}) | "
+            f"| {n}{r['title']} | [{nb}]({folder}/{nb}) | "
             f"[![Open In Colab]({BADGE})]({COLAB}/{folder}/{nb}) |"
         )
     return len(rows), "\n".join(out)
