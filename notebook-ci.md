@@ -6,6 +6,8 @@ Select a workflow under Actions, choose the branch with the notebooks to test, a
 - [Volume 2 - Data Engineering](https://github.com/Muhammads786/data-foundations-books/actions/workflows/df2-run-all.yml)
 - [Volume 3 - Data Analytics & BI](https://github.com/Muhammads786/data-foundations-books/actions/workflows/df3-run-all.yml)
 - [Volume 4 - Data Science](https://github.com/Muhammads786/data-foundations-books/actions/workflows/df4-run-all.yml)
+- [Volume 4A - Data Science: Foundations and Craft](https://github.com/Muhammads786/data-foundations-books/actions/workflows/df4a-run-all.yml)
+- [Volume 4B - Data Science: Applied](https://github.com/Muhammads786/data-foundations-books/actions/workflows/df4b-run-all.yml)
 
 Each manual workflow discovers all current chapter notebooks in its own volume, including future chapters, then runs one fresh Ubuntu 24.04 VM and clean Python kernel per notebook. At most four chapters run in parallel; a failed execution does not cancel other jobs. Python 3.12, Java 17 and the repository's pinned Python requirements match the existing CI. PostgreSQL server binaries and a SHA-256 checked JDBC driver are installed as in existing CI. The shared kit is from the exact checkout. The original automatic notebook checks remain unchanged.
 

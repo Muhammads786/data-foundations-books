@@ -1,0 +1,97 @@
+[
+ {
+  "notebook": "ch01.ipynb",
+  "title": "From the Classroom to SBT: Why Data Science Starts with Data and Analytics",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch02.ipynb",
+  "title": "The Work: Roles, the Lifecycle, and a Week in a Data Team",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch03.ipynb",
+  "title": "Value over Hype: Where Data Science Pays, and Where It Does Not",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch04.ipynb",
+  "title": "The Domain Lens: From a Decision to a Data Science Question",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch05.ipynb",
+  "title": "Scoping a Project: Stakeholders, Success Measures, and the One-Page Brief",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch06.ipynb",
+  "title": "The Cost of Being Wrong: Errors, Who Bears Them, and Ethics in Practice",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch07.ipynb",
+  "title": "The Data Lens: You Already Own Half of Data Science",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch08.ipynb",
+  "title": "Meeting a New Dataset: Profiling, Grain, and Provenance",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch09.ipynb",
+  "title": "Missing Values, Outliers, and Sentinels: Decide, Do Not Just Fill",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch10.ipynb",
+  "title": "Samples, Selection, and Who Is Not in Your Data",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch11.ipynb",
+  "title": "The Statistics Lens Without the Formulas",
+  "code_cells": 8
+ },
+ {
+  "notebook": "ch12.ipynb",
+  "title": "Describing Skewed Business Data: Distributions, Quantiles, and the Mean That Lies",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch13.ipynb",
+  "title": "Intervals Two Ways: The Bootstrap and the Formula Side by Side",
+  "code_cells": 7
+ },
+ {
+  "notebook": "ch14.ipynb",
+  "title": "Testing Honestly: p-values, Effect Sizes, Power, and Many Comparisons",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch15.ipynb",
+  "title": "Relationships: Correlation, Regression Thinking, and Simpson's Paradox",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch16.ipynb",
+  "title": "The Code Lens: Reproducible Data Science",
+  "code_cells": 6
+ },
+ {
+  "notebook": "ch17.ipynb",
+  "title": "From Notebook to Package: Functions, Tests, and Data Tests",
+  "code_cells": 10
+ },
+ {
+  "notebook": "ch18.ipynb",
+  "title": "Pipelines, Version Control, and Code Review for Data Work",
+  "code_cells": 9
+ },
+ {
+  "notebook": "ch19.ipynb",
+  "title": "Capstone A: Four Lenses on a New Question",
+  "code_cells": 10
+ }
+]

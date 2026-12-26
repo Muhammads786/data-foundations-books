@@ -101,7 +101,7 @@ From numbers to decisions: KPIs and their definitions, trends and seasonality, c
 
 ### Volume 4: Data Science
 
-Data science as four lenses (domain, data, statistics, code) on the same company: honest prediction, forecasting, anomalies, text, experiments and causal questions, and production. Starts from the end state of Volume 1. Code as printed in Chapters 1–12 v0.9 and Chapters 13–24 draft r3. 24 notebooks in [`data-science/`](data-science/).
+Data science as four lenses (domain, data, statistics, code) on the same company: honest prediction, forecasting, anomalies, text, experiments and causal questions, and production. Starts from the end state of Volume 1. Code as printed in Chapters 1–12 v0.9 and Chapters 13–24 draft r3. **This is the earlier single-book version. Volume 4 is now two books, 4A and 4B below; use those with the current editions.** 24 notebooks in [`data-science/`](data-science/).
 
 | Chapter | Notebook | Colab |
 |---|---|---|
@@ -130,14 +130,70 @@ Data science as four lenses (domain, data, statistics, code) on the same company
 | 23 · Deployment and Monitoring | [ch23.ipynb](data-science/ch23.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch23.ipynb) |
 | 24 · Capstone: The Win-Back Programme, from Question to Monitoring | [ch24.ipynb](data-science/ch24.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science/ch24.ipynb) |
 
+### Volume 4A: Data Science: Foundations and Craft
+
+The four fields that data science stands on, with almost no models: the business question and the cost of being wrong, meeting a new dataset, applied statistics, and code that others can rerun. Starts from the end state of Volume 1. Code as printed in review edition 3.3. 19 notebooks in [`data-science-foundations/`](data-science-foundations/).
+
+| Chapter | Notebook | Colab |
+|---|---|---|
+| 1 · From the Classroom to SBT: Why Data Science Starts with Data and Analytics | [ch01.ipynb](data-science-foundations/ch01.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch01.ipynb) |
+| 2 · The Work: Roles, the Lifecycle, and a Week in a Data Team | [ch02.ipynb](data-science-foundations/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch02.ipynb) |
+| 3 · Value over Hype: Where Data Science Pays, and Where It Does Not | [ch03.ipynb](data-science-foundations/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch03.ipynb) |
+| 4 · The Domain Lens: From a Decision to a Data Science Question | [ch04.ipynb](data-science-foundations/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch04.ipynb) |
+| 5 · Scoping a Project: Stakeholders, Success Measures, and the One-Page Brief | [ch05.ipynb](data-science-foundations/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch05.ipynb) |
+| 6 · The Cost of Being Wrong: Errors, Who Bears Them, and Ethics in Practice | [ch06.ipynb](data-science-foundations/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch06.ipynb) |
+| 7 · The Data Lens: You Already Own Half of Data Science | [ch07.ipynb](data-science-foundations/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch07.ipynb) |
+| 8 · Meeting a New Dataset: Profiling, Grain, and Provenance | [ch08.ipynb](data-science-foundations/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch08.ipynb) |
+| 9 · Missing Values, Outliers, and Sentinels: Decide, Do Not Just Fill | [ch09.ipynb](data-science-foundations/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch09.ipynb) |
+| 10 · Samples, Selection, and Who Is Not in Your Data | [ch10.ipynb](data-science-foundations/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch10.ipynb) |
+| 11 · The Statistics Lens Without the Formulas | [ch11.ipynb](data-science-foundations/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch11.ipynb) |
+| 12 · Describing Skewed Business Data: Distributions, Quantiles, and the Mean That Lies | [ch12.ipynb](data-science-foundations/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch12.ipynb) |
+| 13 · Intervals Two Ways: The Bootstrap and the Formula Side by Side | [ch13.ipynb](data-science-foundations/ch13.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch13.ipynb) |
+| 14 · Testing Honestly: p-values, Effect Sizes, Power, and Many Comparisons | [ch14.ipynb](data-science-foundations/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch14.ipynb) |
+| 15 · Relationships: Correlation, Regression Thinking, and Simpson's Paradox | [ch15.ipynb](data-science-foundations/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch15.ipynb) |
+| 16 · The Code Lens: Reproducible Data Science | [ch16.ipynb](data-science-foundations/ch16.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch16.ipynb) |
+| 17 · From Notebook to Package: Functions, Tests, and Data Tests | [ch17.ipynb](data-science-foundations/ch17.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch17.ipynb) |
+| 18 · Pipelines, Version Control, and Code Review for Data Work | [ch18.ipynb](data-science-foundations/ch18.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch18.ipynb) |
+| 19 · Capstone A: Four Lenses on a New Question | [ch19.ipynb](data-science-foundations/ch19.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-foundations/ch19.ipynb) |
+
+### Volume 4B: Data Science: Applied
+
+Models a business can trust: point-in-time features, leakage, baselines, classification, tuning, regression, segments, forecasts, anomalies, text, experiments and causal questions, then scale, release and monitoring. Starts from the end state of Volume 4A. Code as printed in review edition 1.1. `answers.ipynb` holds the code of the worked answers. 22 notebooks in [`data-science-applied/`](data-science-applied/).
+
+| Chapter | Notebook | Colab |
+|---|---|---|
+| 1 · Point-in-Time Feature Tables | [ch01.ipynb](data-science-applied/ch01.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch01.ipynb) |
+| 2 · Leakage: The Bug That Makes Models Look Brilliant | [ch02.ipynb](data-science-applied/ch02.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch02.ipynb) |
+| 3 · Splits and Baselines Before Models | [ch03.ipynb](data-science-applied/ch03.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch03.ipynb) |
+| 4 · Your First Model: Logistic Regression as Weighted Evidence | [ch04.ipynb](data-science-applied/ch04.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch04.ipynb) |
+| 5 · Evaluating a Classifier the Way the Business Pays for It | [ch05.ipynb](data-science-applied/ch05.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch05.ipynb) |
+| 6 · Trees, Boosting, and When Complexity Pays | [ch06.ipynb](data-science-applied/ch06.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch06.ipynb) |
+| 7 · Choosing and Tuning a Model over Time | [ch07.ipynb](data-science-applied/ch07.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch07.ipynb) |
+| 8 · Regression: Predicting How Much | [ch08.ipynb](data-science-applied/ch08.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch08.ipynb) |
+| 9 · Segmentation and Clustering | [ch09.ipynb](data-science-applied/ch09.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch09.ipynb) |
+| 10 · Forecasting Demand: Beyond the Planning Baseline | [ch10.ipynb](data-science-applied/ch10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch10.ipynb) |
+| 11 · Forecasting with Features, Intervals, and Hierarchy | [ch11.ipynb](data-science-applied/ch11.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch11.ipynb) |
+| 12 · Anomaly Detection: Data Fault or Real Incident? | [ch12.ipynb](data-science-applied/ch12.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch12.ipynb) |
+| 13 · Text Basics with Customer Reviews | [ch13.ipynb](data-science-applied/ch13.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch13.ipynb) |
+| 14 · Prediction Is Not Causation | [ch14.ipynb](data-science-applied/ch14.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch14.ipynb) |
+| 15 · Designing an A/B Test | [ch15.ipynb](data-science-applied/ch15.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch15.ipynb) |
+| 16 · Analysing an Experiment | [ch16.ipynb](data-science-applied/ch16.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch16.ipynb) |
+| 17 · When You Cannot Randomise: Difference-in-Differences Done Properly | [ch17.ipynb](data-science-applied/ch17.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch17.ipynb) |
+| 18 · Interpretability, Fairness, and Privacy | [ch18.ipynb](data-science-applied/ch18.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch18.ipynb) |
+| 19 · Scale: The Same Pipeline on the Large Dataset | [ch19.ipynb](data-science-applied/ch19.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch19.ipynb) |
+| 20 · Deployment and Monitoring | [ch20.ipynb](data-science-applied/ch20.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch20.ipynb) |
+| 21 · Capstone: The Win-Back Programme, from Question to Monitoring | [ch21.ipynb](data-science-applied/ch21.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/ch21.ipynb) |
+| Answers to the Exercises | [answers.ipynb](data-science-applied/answers.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Muhammads786/data-foundations-books/blob/main/data-science-applied/answers.ipynb) |
+
 ## How the notebooks work
 
-- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volumes 2, 3 and 4 first replay all of Volume 1. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
+- **Cell 1 (Lab setup) is not printed in the book.** It builds the lab for that chapter: it starts a private PostgreSQL database, generates the SCT dataset (version 1.1.0, seed 2026, small) and loads it, then quietly replays the code of the earlier chapters, so the database is in the state the chapter starts from. Volumes 2, 3 and 4 first replay all of Volume 1, and Volume 4B also replays Volume 4A. In Colab the cell also installs the pinned packages, Java 17 and PostgreSQL. It takes a few minutes, longer for late chapters.
 - **Every other code cell is exactly the code printed in the book**, under the heading it is printed under. SQL cells start with `%%sql`, which runs them in PostgreSQL and prints the first 15 rows, as the book does.
 - **Saved outputs match the book.** The notebooks are saved executed, and every output was compared with the book's verified lab run. Lines that report a timing vary by machine.
 - **Network use.** This is the one difference from a fully offline notebook: the setup cell needs the internet to install packages (pip, and apt in Colab), to fetch this repository in Colab, and Spark downloads the PostgreSQL JDBC driver (42.7.4) from Maven Central. All data is generated inside the notebook; nothing else is downloaded.
 - **Volume 2 (Data Engineering) runs its labs through the author's Part runners.** Its lab files are in `data-engineering/labs/part1` to `part4`, exactly as released with the book (check them with `sha256sum -c SHA256SUMS` inside each Part folder). Its setup cell also creates the restricted learner role and the `lab` and `session` objects the book uses, and replays the earlier Volume 2 chapters with their checks. The next cell is the chapter's cell from the book's Part notebook (`lab.run(N)`, which runs the lab file and the author's checks and prints `PASS`). Printed SQL listings run with `psql` as the learner role, like `lab.query`, and print every result. The book's own Part notebooks need the foundation archives listed in its Appendix A; these chapter notebooks do not.
 - **Volume 3 (Data Analytics & BI) runs as its practice role.** Its setup cell also loads the book's add-on (`data-analytics-bi/addons/df3`, DF3-ADDON 1.0.1: the store monthly targets in `bi_ref`), creates the practice role `df3_lab` that the book's code runs as, and for Chapters 14 and 15 runs the owner setup files from `data-analytics-bi/labs/`. The chapter labs the book points to (`ch11.py` to `ch15.sql`) are in that folder too. Chapter 15 switches to the restricted `df3_store_s002` login in a marked cell, where the book uses a fresh Python kernel.
+- **Volumes 4A and 4B** show each figure that the book's code saves, in a marked cell that is not printed in the book. Chapter 19 of Volume 4B and its answers generate the large dataset (about 25 times the small one), so their setup takes longer and needs about 4 GB of free disk. Volume 4B's win-back test comes from `data-science-applied/addons/df4` (DF4-ADDON 1.0.0). The notebooks of these two volumes were saved from one run in book order, so their setup cells have no saved output.
 - `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
 
 ## Running in Google Colab
@@ -156,6 +212,14 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
+To check a whole book in one go, in one lab, and compare every result with the saved one:
+
+```sh
+python tools/run_notebooks.py --check --chain data-science-applied
+```
+
+The same command without `--chain` takes the path of one notebook, for example `data-science-applied/ch09.ipynb`.
+
 ## Tested versions
 
 Python 3.12 · Java 17 · PostgreSQL 16 · PySpark 4.0.1 · pytest 9.2.0 · pandas 2.2.3 · NumPy 2.2.6 · PyArrow 19.0.1 · psycopg2-binary 2.9.10 · Matplotlib 3.10.1 · scikit-learn 1.10.0 · SciPy 1.18.1 · statsmodels 0.15.0 · joblib 1.6.0 · PostgreSQL JDBC 42.7.4. The exact pins are in [`requirements.txt`](requirements.txt). The GitHub Actions workflow runs every notebook in a clean environment on every push and pull request.
@@ -166,7 +230,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` and `data-analytics-bi/addons/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.

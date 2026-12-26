@@ -28,11 +28,20 @@ BOOK_TITLES = {
     "data-information-analytics": "Data Foundations, Volume 1: Data & Information Analytics",
     "data-analytics-bi": "Data Foundations, Volume 3: Data Analytics & BI",
     "data-science": "Data Foundations, Volume 4: Data Science",
+    "data-science-foundations": (
+        "Data Foundations, Volume 4A: Data Science: Foundations and Craft"
+    ),
+    "data-science-applied": "Data Foundations, Volume 4B: Data Science: Applied",
 }
 CREDIT = (
     "Southern Bless Traders (SBT) and all its people, stores and data are fictional; "
     "the lab kit keeps the short technical name SCT."
 )
+
+# Books whose code saves its figures to files; the notebooks show them as well.
+SHOW_FIGURES = {"data-science-foundations", "data-science-applied"}
+FIGURE = re.compile(r"\.savefig\(\"(figures/[^\"]+\.png)\"")
+ID_PREFIX = {"data-science-foundations": "ds4a", "data-science-applied": "ds4b"}
 
 BLOCK = re.compile(r"^```(sql|python)[ \t]*\r?\n(.*?)^```[ \t]*$", re.M | re.S)
 HEADING = re.compile(r"^(#{2,4}) +(.+?)\s*$", re.M)
@@ -78,6 +87,27 @@ def login_cell(chapter, lang, code):
     return None
 
 
+def clean_headings(text):
+    """Drop Pandoc attributes from headings and print them without em dashes."""
+
+    def fix(h):
+        title = re.sub(r"\s*\{[.#][^}]*\}$", "", h[2])
+        return f"{h[1]} {title.replace(' — ', ': ')}"
+
+    parts = re.split(r"(^```.*?^```[ \t]*$)", text, flags=re.M | re.S)
+    return "".join(
+        p if p.startswith("```") else re.sub(r"^(#{1,4}) +(.+?)[ \t]*$", fix, p, flags=re.M)
+        for p in parts
+    )
+
+
+def figure_cell(path):
+    return f"""# Not printed in the book: show the figure that the cell above saved.
+from IPython.display import Image
+
+Image("{path}", width=720)"""
+
+
 def md(text):
     return {"cell_type": "markdown", "metadata": {}, "source": text.strip("\n")}
 
@@ -112,26 +142,44 @@ setup_lab("{book}", {chapter})"""
 
 
 def build(book, src: Path, out: Path):
-    m = re.match(r"^ch(\d+)", src.name)
-    number = int(m[1])
-    text = src.read_text(encoding="utf-8")
+    answers = src.name.startswith("appx-answers")
+    number = None if answers else int(re.match(r"^ch(\d+)", src.name)[1])
+    text = clean_headings(src.read_text(encoding="utf-8"))
     title_line = text.splitlines()[0].lstrip("# ").strip()
     title = re.sub(r"^Chapter\s+\d+\s*[—:-]\s*", "", title_line)
-    nb_name = f"ch{number:02d}.ipynb"
+    stem = "answers" if answers else f"ch{number:02d}"
+    nb_name = f"{stem}.ipynb"
     url = f"{COLAB}/{book}/{nb_name}"
+    if answers:
+        heading = title
+        intro = (
+            "The code of the worked answers, for after you have tried the exercises "
+            "yourself. Run the cells in order, top to bottom: later cells use variables "
+            "from earlier ones."
+        )
+        starts = "all the chapters, so the database is in the state the book ends with"
+    else:
+        heading = f"Chapter {number}: {title}"
+        intro = (
+            "The code lab for this chapter. Run the cells in order, top to bottom: later "
+            "cells use variables and random numbers from earlier ones."
+        )
+        starts = (
+            "the earlier chapters, so the database is in the state this chapter starts from"
+        )
     cells = [
         md(f"""# {BOOK_TITLES[book]}
-## Chapter {number}: {title}
+## {heading}
 
 [![Open In Colab]({BADGE})]({url})
 
-The code lab for this chapter. Run the cells in order, top to bottom: later cells use variables and random numbers from earlier ones.
+{intro}
 
-The first code cell is not in the book: it builds the lab (PostgreSQL, PySpark and the seed-2026 dataset) and replays the earlier chapters, so the database is in the state this chapter starts from. In Colab it takes a few minutes. Every other cell holds exactly the code printed in the book, and the outputs saved here are the ones the book reports. Timings vary by machine.
+The first code cell is not in the book: it builds the lab (PostgreSQL, PySpark and the seed-2026 dataset) and replays {starts}. In Colab it takes a few minutes. Every other cell holds exactly the code printed in the book, and the outputs saved here are the ones the book reports. Timings vary by machine.
 
 Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
         md("### Lab setup"),
-        code(setup_cell(book, number), ["dflab-setup"]),
+        code(setup_cell(book, '"answers"' if answers else number), ["dflab-setup"]),
     ]
     headings = [(h.start(), h[2]) for h in HEADING.finditer(text)]
     last_heading = None
@@ -177,6 +225,9 @@ Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
             )
         cells.append(code(("%%sql\n" + body) if lang == "sql" else body))
         blocks += 1
+        if book in SHOW_FIGURES:
+            for path in FIGURE.findall(body):
+                cells.append(code(figure_cell(path), ["dflab-setup"]))
     nb = {
         "cells": cells,
         "metadata": {
@@ -191,7 +242,7 @@ Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
         "nbformat_minor": 5,
     }
     for j, c in enumerate(nb["cells"]):
-        c["id"] = f"{book[:4]}-ch{number:02d}-{j:03d}"
+        c["id"] = f"{ID_PREFIX.get(book, book[:4])}-{stem}-{j:03d}"
     (out / nb_name).write_text(
         json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
@@ -205,6 +256,8 @@ def main(book, manuscript):
     for src in sorted(Path(manuscript).glob("ch[0-9][0-9]-*.md")):
         if not BLOCK.search(src.read_text(encoding="utf-8")):
             continue  # front matter and chapters without lab code
+        rows.append(build(book, src, out))
+    for src in sorted(Path(manuscript).glob("appx-answers-*.md")):
         rows.append(build(book, src, out))
     for name, title, n in rows:
         print(f"{name}  {n:3d} code cells  {title}")
