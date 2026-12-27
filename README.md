@@ -79,7 +79,7 @@ Pipelines you can trust: freshness and completeness, safe and repeatable loads, 
 
 ### Volume 3: Data Analytics & BI
 
-From numbers to decisions: KPIs and their definitions, trends and seasonality, comparisons, diagnostic bridges, anomaly triage, forecasting baselines, the BI semantic model on the `dw` star, self-service governance with row-level security, charts and dashboards, experiment readouts, written recommendations, operational alerts and a capstone monthly business review. Starts from the end state of Volume 1. Code as printed in review edition v0.2. 22 notebooks in [`data-analytics-bi/`](data-analytics-bi/).
+From numbers to decisions: KPIs and their definitions, trends and seasonality, comparisons, diagnostic bridges, anomaly triage, forecasting baselines, the BI semantic model on the `dw` star, self-service governance with row-level security, charts and dashboards, experiment readouts, written recommendations, operational alerts and a capstone monthly business review. Starts from the end state of Volume 1. Code as printed in review edition v0.2.1. 22 notebooks in [`data-analytics-bi/`](data-analytics-bi/).
 
 | Chapter | Notebook | Colab |
 |---|---|---|

@@ -34,7 +34,7 @@ BOOKS = [
         "semantic model on the `dw` star, self-service governance with row-level "
         "security, charts and dashboards, experiment readouts, written recommendations, "
         "operational alerts and a capstone monthly business review. Starts from the end "
-        "state of Volume 1. Code as printed in review edition v0.2.",
+        "state of Volume 1. Code as printed in review edition v0.2.1.",
     ),
     (
         "data-science",
