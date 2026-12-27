@@ -158,7 +158,7 @@ The four fields that data science stands on, with almost no models: the business
 
 ### Volume 4B: Data Science: Applied
 
-Models a business can trust: point-in-time features, leakage, baselines, classification, tuning, regression, segments, forecasts, anomalies, text, experiments and causal questions, then scale, release and monitoring. Starts from the end state of Volume 4A. Code as printed in review edition 1.2. `answers.ipynb` holds the code of the worked answers. 22 notebooks in [`data-science-applied/`](data-science-applied/).
+Models a business can trust: point-in-time features, leakage, baselines, classification, tuning, regression, segments, forecasts, anomalies, text, experiments and causal questions, then scale, release and monitoring. Starts from the end state of Volume 4A. Code as printed in review edition 1.4. `answers.ipynb` holds the code of the worked answers. 22 notebooks in [`data-science-applied/`](data-science-applied/).
 
 | Chapter | Notebook | Colab |
 |---|---|---|
