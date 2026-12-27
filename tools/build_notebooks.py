@@ -206,7 +206,8 @@ Text © {YEAR} {AUTHOR}, all rights reserved; code MIT License. {CREDIT}"""),
             )
             cells.append(
                 code(
-                    f'from dflab.df3 import login\n\nlogin("{reader}")', ["dflab-setup"]
+                    f'from dflab.df3 import login\n\nlogin("{reader}")',
+                    ["dflab-setup", "dflab-login"],
                 )
             )
         cells.append(code(("%%sql\n" + body) if lang == "sql" else body))
