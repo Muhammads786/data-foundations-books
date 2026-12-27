@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DF3-ADDON 1.0.0 — Deterministic Store Monthly Targets Generator (seed 2026)
+DF3-ADDON 1.0.1 — Deterministic Store Monthly Targets Generator (seed 2026)
 
 Generates `bi_ref.store_monthly_targets` for Volume 3 (Data Analytics & BI)
 of the Data Foundations series, reading the base Southern Cross Traders (SCT)
@@ -26,6 +26,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+RELEASE_VERSION = "DF3-ADDON 1.0.1"
+# Frozen target-data provenance is intentionally unchanged in release 1.0.1.
 ADDON_VERSION = "DF3-ADDON 1.0.0"
 DEFAULT_SEED = 2026
 UPLIFT_ASSUMPTION = 0.15
@@ -239,7 +241,7 @@ def reconcile_against_curated(data_dir: Path) -> None:
         | ((merged["goods_revenue_addon"] - merged["goods_revenue_curated"]).abs() > 0.001)
     ]
     assert len(diffs) == 0, f"Drift vs curated.daily_sales detected!\n{diffs}"
-    print(f"[{ADDON_VERSION}] Reconciled {len(merged)} store-months against curated.daily_sales: 0 differences.")
+    print(f"[{RELEASE_VERSION}] Reconciled {len(merged)} store-months against curated.daily_sales: 0 differences.")
 
 def load_to_postgres(df: pd.DataFrame) -> None:
     import psycopg2
@@ -282,11 +284,11 @@ def load_to_postgres(df: pd.DataFrame) -> None:
                 list(df.itertuples(index=False, name=None)),
             )
         conn.commit()
-    print(f"[{ADDON_VERSION}] loaded {len(df)} rows into bi_ref.store_monthly_targets")
+    print(f"[{RELEASE_VERSION}] loaded {len(df)} rows into bi_ref.store_monthly_targets")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate DF3-ADDON 1.0.0 store monthly targets.")
+    parser = argparse.ArgumentParser(description=f"Generate {RELEASE_VERSION} store monthly targets (frozen data tag {ADDON_VERSION}).")
     parser.add_argument("--data", type=Path, default=Path("data/small"), help="Path to SCT dataset directory")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED, help="Random seed (default: 2026)")
     parser.add_argument("--out", type=Path, default=Path("addons/df3/data"), help="Output directory")
@@ -300,7 +302,7 @@ def main() -> None:
     pq_path = args.out / "store_monthly_targets.parquet"
     df.to_csv(csv_path, index=False)
     df.to_parquet(pq_path, index=False)
-    print(f"[{ADDON_VERSION}] seed={args.seed} rows={len(df)} -> {csv_path}")
+    print(f"[{RELEASE_VERSION}] seed={args.seed} rows={len(df)} -> {csv_path}")
     if args.verify_curated or args.load_pg:
         reconcile_against_curated(args.data)
     if args.load_pg:

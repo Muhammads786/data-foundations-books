@@ -8,8 +8,11 @@ After Volume 1's replay (run as the database administrator) this module:
    Volume 1 schemas and ``bi_ref`` and create its own ``bi_*`` schemas;
 3. for Chapter 14 and later, runs ``labs/ch14-setup.sql`` as the practice database
    owner (the book asks the owner to run it once before Chapter 14);
-4. for Chapter 15, runs ``labs/ch15-setup.sql`` (the owner listing printed in the
-   chapter) and sets lab passwords for the two store-reader logins it creates.
+4. for Chapter 15 and later, runs ``labs/ch15-setup.sql`` (the owner listing printed
+   in the chapter) and sets lab passwords for the two store-reader logins it creates;
+5. for Chapter 17 and later, runs ``labs/ch17-setup.sql`` (the ``bi_ops`` schema and
+   the monitor inputs) and for Chapter 19 and later ``labs/ch19-setup.sql`` (read-only
+   ``raw.products``), both owner-only steps the book asks for before those chapters.
 
 From then on the notebook connects as ``df3_lab``. ``login(role)`` switches the
 notebook's connection settings to another practice login, for the Chapter 15 cell the
@@ -92,6 +95,9 @@ def prepare(work: Path, chapter: int, db: str):
                     sql.SQL("ALTER ROLE {} PASSWORD %s").format(sql.Identifier(reader)),
                     (PASSWORD,),
                 )
+        for n in (17, 19):
+            if chapter >= n:
+                _owner_sql(cur, BOOK / "labs" / f"ch{n}-setup.sql")
     conn.close()
     os.environ.update(PGUSER=ROLE, PGPASSWORD=PASSWORD)
 
