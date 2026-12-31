@@ -17,7 +17,8 @@ from pathlib import Path
 
 VOLUMES = ("data-information-analytics", "data-engineering",
            "data-analytics-bi", "data-science",
-           "data-science-foundations", "data-science-applied")
+           "data-science-foundations", "data-science-applied",
+           "agile-data-delivery")
 
 
 def now():
@@ -42,9 +43,9 @@ def plan(volume, out):
         raise ValueError(f"No notebooks found in {volume}")
     if any(not re.fullmatch(r"ch[0-9]+\.ipynb", p.name) for p in paths):
         raise ValueError("Unexpected chapter notebook filename")
-    answers = Path(volume) / "answers.ipynb"
-    if answers.exists():
-        paths.append(answers)
+    for extra in ("answers.ipynb", "appendix-a.ipynb"):
+        if (Path(volume) / extra).exists():
+            paths.append(Path(volume) / extra)
     jobs = [{"id": p.stem, "notebook": p.as_posix(),
              "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]
     write_json(out, {"volume": volume, "sha": os.getenv("GITHUB_SHA") or

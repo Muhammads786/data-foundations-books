@@ -1,0 +1,98 @@
+[
+ {
+  "notebook": "ch01.ipynb",
+  "title": "Your first Monday: why did the data team miss another release?"
+ },
+ {
+  "notebook": "ch02.ipynb",
+  "title": "Map the full data lifecycle from source to deletion"
+ },
+ {
+  "notebook": "ch03.ipynb",
+  "title": "Translate software Agile into data reality"
+ },
+ {
+  "notebook": "ch04.ipynb",
+  "title": "Separate the project lane from the run lane before you plan a single hour"
+ },
+ {
+  "notebook": "ch05.ipynb",
+  "title": "Choose what to build: Product Goal, roadmap, and cost of delay"
+ },
+ {
+  "notebook": "ch06.ipynb",
+  "title": "Turn an agreed business question into a testable data story"
+ },
+ {
+  "notebook": "ch07.ipynb",
+  "title": "Write a Definition of Done that protects production"
+ },
+ {
+  "notebook": "ch08.ipynb",
+  "title": "Size uncertain data work and forecast from past throughput"
+ },
+ {
+  "notebook": "ch09.ipynb",
+  "title": "Run lean Scrum events that data teams will not dread"
+ },
+ {
+  "notebook": "ch10.ipynb",
+  "title": "Plan a data sprint around dependencies, not wishful thinking"
+ },
+ {
+  "notebook": "ch11.ipynb",
+  "title": "Deliver a data migration or platform upgrade in working increments"
+ },
+ {
+  "notebook": "ch12.ipynb",
+  "title": "Place governance, security, and quality gates inside the sprint"
+ },
+ {
+  "notebook": "ch13.ipynb",
+  "title": "Review working data with stakeholders and reset expectations cleanly"
+ },
+ {
+  "notebook": "ch14.ipynb",
+  "title": "Design a Kanban board that makes invisible operational work visible"
+ },
+ {
+  "notebook": "ch15.ipynb",
+  "title": "Set WIP limits and classes of service when urgent asks collide"
+ },
+ {
+  "notebook": "ch16.ipynb",
+  "title": "Measure flow with the four Kanban metrics and forecast with SLEs"
+ },
+ {
+  "notebook": "ch17.ipynb",
+  "title": "Handle a live data incident from detection to post-incident review"
+ },
+ {
+  "notebook": "ch18.ipynb",
+  "title": "Turn recurring operational fires into permanent backlog fixes"
+ },
+ {
+  "notebook": "ch19.ipynb",
+  "title": "Retire a report, feed, or table safely without breaking downstream trust"
+ },
+ {
+  "notebook": "ch20.ipynb",
+  "title": "Calculate your project and run capacity split from real work logs"
+ },
+ {
+  "notebook": "ch21.ipynb",
+  "title": "Hold the capacity line when an executive says no to every trade-off"
+ },
+ {
+  "notebook": "ch22.ipynb",
+  "title": "Know when not to scale, and how to coordinate when you must"
+ },
+ {
+  "notebook": "ch23.ipynb",
+  "title": "Run SBT’s quarterly data delivery plan from intake to sign-off (Capstone)"
+ },
+ {
+  "notebook": "appendix-a.ipynb",
+  "title": "Appendix A · PostgreSQL work-log and board setup"
+ }
+]
