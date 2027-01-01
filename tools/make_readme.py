@@ -67,9 +67,9 @@ BOOKS = [
         "Running projects and daily operations with one data team: a project lane, a run "
         "lane, and the SQL to measure both. SQL only, on a small simulated work log, so it "
         "needs PostgreSQL and nothing else, and no other volume. The files that the book "
-        "names (the work log, the chapter SQL and the templates) are in "
-        "[`agile-data-delivery/toolkit/`](agile-data-delivery/toolkit/). Code as printed in "
-        "review edition v0.5.",
+        "names (the work log, the chapter SQL and the templates) are in the same folder: its "
+        "[README](agile-data-delivery/README.md) says how to load them. Code as printed in "
+        "review editions v0.4 and v0.5.",
     ),
 ]
 

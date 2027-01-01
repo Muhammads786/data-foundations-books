@@ -15,7 +15,6 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "agile-data-delivery"
-KIT = BOOK / "toolkit"
 REPO = "Muhammads786/data-foundations-books"
 COLAB = f"https://colab.research.google.com/github/{REPO}/blob/main/agile-data-delivery"
 BADGE = "https://colab.research.google.com/assets/colab-badge.svg"
@@ -86,7 +85,7 @@ def notebook(nb_name, heading, unit, sql_file, template):
     cells = [
         new_markdown_cell(
             INTRO.format(
-                heading=heading, unit=unit, badge=BADGE, colab=COLAB, nb=nb_name, sql=sql_file.name
+                heading=heading, unit=unit, badge=BADGE, colab=COLAB, nb=nb_name, sql=sql_file.relative_to(BOOK)
             )
         ),
         new_markdown_cell("### Lab setup"),
@@ -98,10 +97,10 @@ def notebook(nb_name, heading, unit, sql_file, template):
     if template:
         cells.append(
             new_markdown_cell(
-                f"### The template: `{template.name}`\n\nCopy it, and fill it in for your own team."
+                f"### The template: `templates/{template.name}`\n\nCopy it, and fill it in for your own team."
             )
         )
-        cells.append(new_code_cell(f'print(open("{template.name}", encoding="utf-8").read())'))
+        cells.append(new_code_cell(f'print(open("templates/{template.name}", encoding="utf-8").read())'))
     cells.append(
         new_markdown_cell(
             "### Your turn\n\nWrite your own queries for the exercises here. "
@@ -125,15 +124,15 @@ def notebook(nb_name, heading, unit, sql_file, template):
 def main():
     rows = []
     for n, title in enumerate(TITLES, 1):
-        sql = next(KIT.glob(f"df8_p?_ch{n:02d}.sql"))
-        template = next(p for p in sorted(KIT.glob(f"ch{n:02d}_*")))
+        sql = next(BOOK.glob(f"sql/ch{n:02d}/df8_p?_ch{n:02d}.sql"))
+        template = next(p for p in sorted(BOOK.glob(f"templates/ch{n:02d}_*")))
         name = f"ch{n:02d}.ipynb"
         notebook(name, f"Chapter {n}: {title}", "chapter", sql, template)
         rows.append({"notebook": name, "title": title})
     name = "appendix-a.ipynb"
     notebook(
         name, "Appendix A: PostgreSQL work-log and board setup", "appendix",
-        KIT / "df8_app_a_board.sql", None,
+        BOOK / "sql" / "app-a" / "df8_app_a_board.sql", None,
     )
     rows.append({"notebook": name, "title": "Appendix A · PostgreSQL work-log and board setup"})
     (BOOK / "chapters.json").write_text(

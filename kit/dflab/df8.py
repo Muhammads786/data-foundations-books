@@ -23,7 +23,8 @@ from pathlib import Path
 
 from . import REPO, _pg_bindir, _run, _say, in_colab, start_postgres
 
-TOOLKIT = REPO / "agile-data-delivery" / "toolkit"
+TOOLKIT = REPO / "agile-data-delivery"
+WORKLOG = TOOLKIT / "worklog"
 DATABASE = "sbt_worklog"
 SEED_SHA256 = "73e73c5073a653d8ba21346997cb9a29fe7a31dcfbf04161af1e68dbc1fa55a8"
 CHECKS = 9
@@ -51,12 +52,12 @@ def _psql(*args, **kw):
 
 def load_worklog():
     """Load the schema and the seed, then run the nine checks."""
-    seed = TOOLKIT / "worklog_v1.0_seed.sql"
+    seed = WORKLOG / "worklog_v1.0_seed.sql"
     if hashlib.sha256(seed.read_bytes()).hexdigest() != SEED_SHA256:
         raise RuntimeError("The seed file differs from the locked work log v1.0.")
     out = ""
     for name in ("schema", "seed", "verify"):
-        r = _psql("-f", TOOLKIT / f"worklog_v1.0_{name}.sql")
+        r = _psql("-f", WORKLOG / f"worklog_v1.0_{name}.sql")
         if r.returncode:
             raise RuntimeError(f"worklog_v1.0_{name}.sql stopped:\n{r.stdout[-2000:]}")
         out = r.stdout

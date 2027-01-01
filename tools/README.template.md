@@ -58,7 +58,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`, and Volume 8's SQL files and work log (not its templates) in `agile-data-delivery/toolkit/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`, and Volume 8's SQL files and work log (not its templates) in `agile-data-delivery/worklog/` and `agile-data-delivery/sql/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.

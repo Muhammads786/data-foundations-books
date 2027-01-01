@@ -187,7 +187,7 @@ Models a business can trust: point-in-time features, leakage, baselines, classif
 
 ### Volume 8: Agile Data Delivery
 
-Running projects and daily operations with one data team: a project lane, a run lane, and the SQL to measure both. SQL only, on a small simulated work log, so it needs PostgreSQL and nothing else, and no other volume. The files that the book names (the work log, the chapter SQL and the templates) are in [`agile-data-delivery/toolkit/`](agile-data-delivery/toolkit/). Code as printed in review edition v0.5. 24 notebooks in [`agile-data-delivery/`](agile-data-delivery/).
+Running projects and daily operations with one data team: a project lane, a run lane, and the SQL to measure both. SQL only, on a small simulated work log, so it needs PostgreSQL and nothing else, and no other volume. The files that the book names (the work log, the chapter SQL and the templates) are in the same folder: its [README](agile-data-delivery/README.md) says how to load them. Code as printed in review editions v0.4 and v0.5. 24 notebooks in [`agile-data-delivery/`](agile-data-delivery/).
 
 | Chapter | Notebook | Colab |
 |---|---|---|
@@ -263,7 +263,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`, and Volume 8's SQL files and work log (not its templates) in `agile-data-delivery/toolkit/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`, and Volume 8's SQL files and work log (not its templates) in `agile-data-delivery/worklog/` and `agile-data-delivery/sql/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.
