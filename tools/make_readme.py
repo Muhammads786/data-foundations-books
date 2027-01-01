@@ -61,6 +61,16 @@ BOOKS = [
         "the end state of Volume 4A. Code as printed in review edition 1.4. "
         "`answers.ipynb` holds the code of the worked answers.",
     ),
+    (
+        "agile-data-delivery",
+        "Volume 8: Agile Data Delivery",
+        "Running projects and daily operations with one data team: a project lane, a run "
+        "lane, and the SQL to measure both. SQL only, on a small simulated work log, so it "
+        "needs PostgreSQL and nothing else, and no other volume. The files that the book "
+        "names (the work log, the chapter SQL and the templates) are in the same folder: its "
+        "[README](agile-data-delivery/README.md) says how to load them. Code as printed in "
+        "review editions v0.4 and v0.5.",
+    ),
 ]
 
 
@@ -69,7 +79,7 @@ def table(folder):
     out = ["| Chapter | Notebook | Colab |", "|---|---|---|"]
     for r in rows:
         nb = r["notebook"]
-        n = "" if nb == "answers.ipynb" else f"{int(nb[2:4])} · "
+        n = "" if not nb.startswith("ch") else f"{int(nb[2:4])} · "
         out.append(
             f"| {n}{r['title']} | [{nb}]({folder}/{nb}) | "
             f"[![Open In Colab]({BADGE})]({COLAB}/{folder}/{nb}) |"

@@ -1,0 +1,8 @@
+dataset,lifecycle_stage,what_happens_here,stage_owner,data_owner,evidence_we_can_show_today,protect_duty,govern_duty,known_copies_or_extracts,retention_rule_or_end_date,last_checked
+Example: product returns,source,Store or website records the return and its reason,Store Systems lead,Customer and loyalty lead,Agreed list of return reasons,Do not collect more customer detail than the return needs,Agree what each reason means,None,Set at the last stage,
+,source,,,,,,,,,
+,capture,,,,,,,,,
+,store,,,,,,,,,
+,process,,,,,,,,,
+,serve,,,,,,,,,
+,retain_or_delete,,,,,,,,,

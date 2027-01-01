@@ -22,6 +22,8 @@ Each chapter of each book has one notebook. More volumes of the series join this
 - **Volumes 4A and 4B** show each figure that the book's code saves, in a marked cell that is not printed in the book. Chapter 19 of Volume 4B and its answers generate the large dataset (about 25 times the small one), so their setup takes longer and needs about 4 GB of free disk. Volume 4B's win-back test comes from `data-science-applied/addons/df4` (DF4-ADDON 1.0.0). The notebooks of these two volumes were saved from one run in book order, so their setup cells have no saved output.
 - `kit/` holds the lab kit the books describe (generator, loader, raw schema, `sct_lab` helpers, data dictionary) and `kit/dflab`, the setup code. All SCT people, companies and data are fictional.
 
+- **Volume 8 is lighter.** Its setup cell starts PostgreSQL and loads the simulated SBT work log. It uses no Java, no Spark and no other volume, so any notebook is ready in a minute or two.
+
 ## Running in Google Colab
 
 Click a badge, then *Runtime → Run all* (or run the cells one by one from the top). Use a CPU runtime. If the setup cell says it restarted the runtime to load pinned packages, run the notebook again from the top.
@@ -56,7 +58,7 @@ When a book edition is final, the repository is tagged `{book-folder}-v{edition}
 
 ## Licence
 
-- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
+- **Code** (the code cells of the notebooks, `kit/`, `tools/`, Volume 2's lab files in `data-engineering/labs/`, and Volume 3's lab files and add-on in `data-analytics-bi/labs/` `data-analytics-bi/addons/`, and `data-science-applied/addons/`, and Volume 8's SQL files and work log (not its templates) in `agile-data-delivery/worklog/` and `agile-data-delivery/sql/`): [MIT License](LICENSE), © 2026 Muhammad Salah-ud-Din. You may use, copy, change and share it.
 - **Book text** (the headings and text in the notebooks' Markdown cells, and the books themselves): © 2026 Muhammad Salah-ud-Din, all rights reserved.
 
 Southern Bless Traders and all its people, stores and data are fictional.

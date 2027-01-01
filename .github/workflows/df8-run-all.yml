@@ -1,0 +1,13 @@
+name: Volume 8 - Agile Data Delivery - Run All
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-volume:
+    uses: ./.github/workflows/volume-run-all.yml
+    with:
+      volume: agile-data-delivery
