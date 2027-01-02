@@ -31,9 +31,10 @@ BOOKS = [
         "Volume 3: Data Analytics & BI",
         "From numbers to decisions: KPIs and their definitions, trends and seasonality, "
         "comparisons, diagnostic bridges, anomaly triage, forecasting baselines, the BI "
-        "semantic model on the `dw` star and self-service governance with row-level "
-        "security. Starts from the end state of Volume 1. Code as printed in the "
-        "Chapters 1–15 working checkpoint of 23 Dec 2026.",
+        "semantic model on the `dw` star, self-service governance with row-level "
+        "security, charts and dashboards, experiment readouts, written recommendations, "
+        "operational alerts and a capstone monthly business review. Starts from the end "
+        "state of Volume 1. Code as printed in review edition v0.2.1.",
     ),
     (
         "data-science",

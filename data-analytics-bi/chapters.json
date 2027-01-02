@@ -73,5 +73,40 @@
   "notebook": "ch15.ipynb",
   "title": "Self-Service Governance: Row-Level Security, Certified Datasets, and Excel",
   "code_cells": 2
+ },
+ {
+  "notebook": "ch16.ipynb",
+  "title": "Visual Encoding and Chart Selection",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch17.ipynb",
+  "title": "Dashboard Design, Operational Monitors, and Dashboard QA",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch18.ipynb",
+  "title": "Interactive Exploration in Notebooks (and the BI Tool Landscape)",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch19.ipynb",
+  "title": "Reading Experiment Results as an Analyst",
+  "code_cells": 2
+ },
+ {
+  "notebook": "ch20.ipynb",
+  "title": "Data Storytelling and Written Recommendations",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch21.ipynb",
+  "title": "Operationalising Analytics: Alerts, Refresh Schedules, and Runbooks",
+  "code_cells": 3
+ },
+ {
+  "notebook": "ch22.ipynb",
+  "title": "Capstone: Monthly Business Review (MBR) Pack for SBT Leadership",
+  "code_cells": 3
  }
 ]
