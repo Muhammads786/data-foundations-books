@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Data Foundations: code labs"
+type: software
+authors:
+  - family-names: "Salah-ud-Din"
+    given-names: "Muhammad"
+    orcid: "https://orcid.org/0009-0001-6517-1463"
+    affiliation: "Alghani Innotech"
+repository-code: "https://github.com/Muhammads786/data-foundations-books"
+license: MIT
+abstract: "Runnable notebooks and lab kit for the Data Foundations book series."
